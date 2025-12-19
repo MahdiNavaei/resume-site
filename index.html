@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="رزومه مهدی نوایی - Senior AI/ML Engineer با ۷+ سال تجربه در هوش مصنوعی، یادگیری ماشین، NLP/LLM و سیستم‌های پیشنهاددهنده">
+    <meta name="keywords" content="AI Engineer, Machine Learning, ML Engineer, NLP, LLM, RAG, Python, Deep Learning, Data Science, مهدی نوایی">
+    <meta name="author" content="Mahdi Navaei">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Persian, English">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mahdinavaei.github.io/">
+    <meta property="og:title" content="مهدی نوایی | Senior AI/ML Engineer">
+    <meta property="og:description" content="Senior AI/ML Engineer با ۷+ سال تجربه در طراحی و تولید سیستم‌های هوشمند">
+    <meta property="og:image" content="https://mahdinavaei.github.io/1754071715565.jpg">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://mahdinavaei.github.io/">
+    <meta name="twitter:title" content="مهدی نوایی | Senior AI/ML Engineer">
+    <meta name="twitter:description" content="Senior AI/ML Engineer با ۷+ سال تجربه در طراحی و تولید سیستم‌های هوشمند">
+    <meta name="twitter:image" content="https://mahdinavaei.github.io/1754071715565.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="preload" href="1754071715565.jpg" as="image">
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <title>مهدی نوایی | Senior AI/ML Engineer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">م.ن</div>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="#home" class="nav-link" data-i18n="nav.home" role="menuitem">خانه</a></li>
+                <li role="none"><a href="#about" class="nav-link" data-i18n="nav.about" role="menuitem">درباره من</a></li>
+                <li role="none"><a href="#skills" class="nav-link" data-i18n="nav.skills" role="menuitem">مهارت‌ها</a></li>
+                <li role="none"><a href="#projects" class="nav-link" data-i18n="nav.projects" role="menuitem">پروژه‌ها</a></li>
+                <li role="none"><a href="#experience" class="nav-link" data-i18n="nav.experience" role="menuitem">تجربیات</a></li>
+                <li role="none"><a href="#education" class="nav-link" data-i18n="nav.education" role="menuitem">تحصیلات</a></li>
+                <li role="none"><a href="#publications" class="nav-link" data-i18n="nav.publications" role="menuitem">انتشارات</a></li>
+                <li role="none"><a href="#contact" class="nav-link" data-i18n="nav.contact" role="menuitem">تماس</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langToggle" title="Switch to Persian" aria-label="Switch to Persian" aria-pressed="false">
+                    <i class="fas fa-language" aria-hidden="true"></i>
+                    <span id="langText">FA</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="منوی اصلی" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="1754071715565.jpg" alt="مهدی نوایی - Senior AI/ML Engineer" class="hero-profile-img" loading="eager" fetchpriority="high">
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="hero-name" data-i18n="hero.name">مهدی نوایی</h1>
+                    <h2 class="hero-title">
+                        <span class="typing-text" id="typingText"></span>
+                        <span class="typing-cursor">|</span>
+                    </h2>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">مهندس هوش مصنوعی و یادگیری ماشین با ۷+ سال تجربه</p>
+                    <div class="hero-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-i18n="hero.location">تهران، ایران</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="Resume(Mahdi_Navaei).Ul.pdf" download class="btn-download-cv">
+                            <i class="fas fa-download"></i>
+                            <span data-i18n="hero.downloadCV">دانلود رزومه</span>
+                        </a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="mailto:mahdinavaei1367@gmail.com" class="social-link" title="ایمیل">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/mahdinavaei" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/MahdiNavaei" target="_blank" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://kaggle.com/mahdinavaei" target="_blank" class="social-link" title="Kaggle">
+                            <i class="fab fa-kaggle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Stats Section -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="7">0</div>
+                    <div class="stat-label" data-i18n="stats.years">سال تجربه</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="31">0</div>
+                    <div class="stat-label" data-i18n="stats.projects">پروژه</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label" data-i18n="stats.publications">مقاله</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Stats Section -->
+    <section id="github-stats" class="section bg-light" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">GitHub Statistics</h2>
+            <div class="github-stats-grid">
+                <div class="github-stat-card">
+                    <i class="fab fa-github"></i>
+                    <div class="github-stat-number" id="githubRepos">-</div>
+                    <div class="github-stat-label">Repositories</div>
+                </div>
+                <div class="github-stat-card">
+                    <i class="fas fa-code-branch"></i>
+                    <div class="github-stat-number" id="githubCommits">-</div>
+                    <div class="github-stat-label">Total Commits</div>
+                </div>
+                <div class="github-stat-card">
+                    <i class="fas fa-star"></i>
+                    <div class="github-stat-number" id="githubStars">-</div>
+                    <div class="github-stat-label">Stars Earned</div>
+                </div>
+                <div class="github-stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="github-stat-number" id="githubFollowers">-</div>
+                    <div class="github-stat-label">Followers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about.title">درباره من</h2>
+            <div class="about-content">
+                <p class="about-text" data-i18n="about.text1">
+                    مهندس ارشد هوش مصنوعی و یادگیری ماشین با بیش از ۷ سال تجربه در طراحی و تولید سیستم‌های هوشمند در مقیاس بزرگ. 
+                    تخصص در هوش مصنوعی تولیدی، موتورهای پیشنهاددهنده بلادرنگ، کاربردهای NLP/LLM و پلتفرم‌های RAG/جستجوی سازمانی. 
+                    توانایی اثبات‌شده در رهبری چرخه کامل ML از مهندسی داده تا استقرار، نظارت و بهینه‌سازی مداوم.
+                </p>
+                <p class="about-text" data-i18n="about.text2">
+                    سابقه قوی در ارائه اتوماسیون با تأثیر بالا که هزینه‌های عملیاتی را کاهش می‌دهد، تصمیم‌گیری را تسریع می‌کند و 
+                    تعامل مشتری را بهبود می‌بخشد. متخصص در Python، SQL/NoSQL، جستجوی برداری و خطوط استنتاج بهینه‌شده برای GPU، 
+                    با تجربه عملی کار در محیط‌های چندعملکردی و محصول‌محور.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="skills.title">مهارت‌ها و توانایی‌ها</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-code"></i>
+                        <span data-i18n="skills.categories.programming.title">برنامه‌نویسی و داده</span>
+                    </h3>
+                    <div class="skill-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">Python</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="95"></div>
+                            </div>
+                            <span class="progress-percent">95%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">SQL</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="90"></div>
+                            </div>
+                            <span class="progress-percent">90%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">NoSQL</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="85"></div>
+                            </div>
+                            <span class="progress-percent">85%</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list" data-i18n-list="skills.categories.programming.items"></ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-brain"></i>
+                        <span data-i18n="skills.categories.ml.title">یادگیری ماشین</span>
+                    </h3>
+                    <div class="skill-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">Deep Learning</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="92"></div>
+                            </div>
+                            <span class="progress-percent">92%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Recommender Systems</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="88"></div>
+                            </div>
+                            <span class="progress-percent">88%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Time Series</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="85"></div>
+                            </div>
+                            <span class="progress-percent">85%</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list" data-i18n-list="skills.categories.ml.items"></ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-language"></i>
+                        <span data-i18n="skills.categories.nlp.title">پردازش زبان طبیعی</span>
+                    </h3>
+                    <div class="skill-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">LLMs & RAG</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="93"></div>
+                            </div>
+                            <span class="progress-percent">93%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Transformers</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="90"></div>
+                            </div>
+                            <span class="progress-percent">90%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Semantic Search</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="87"></div>
+                            </div>
+                            <span class="progress-percent">87%</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list" data-i18n-list="skills.categories.nlp.items"></ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span data-i18n="skills.categories.analytics.title">تحلیل و آزمایش</span>
+                    </h3>
+                    <ul class="skill-list" data-i18n-list="skills.categories.analytics.items"></ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <span data-i18n="skills.categories.visualization.title">تجسم و BI</span>
+                    </h3>
+                    <ul class="skill-list" data-i18n-list="skills.categories.visualization.items"></ul>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-users"></i>
+                        <span data-i18n="skills.categories.leadership.title">رهبری و روش‌ها</span>
+                    </h3>
+                    <ul class="skill-list" data-i18n-list="skills.categories.leadership.items"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="projects.title">پروژه‌های AI و ML</h2>
+            <!-- Project Filters -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all" data-i18n="projects.filterAll">همه</button>
+                <button class="filter-btn" data-filter="rag" data-i18n="projects.filterRAG">RAG</button>
+                <button class="filter-btn" data-filter="recommender" data-i18n="projects.filterRecommender">Recommender</button>
+                <button class="filter-btn" data-filter="medical" data-i18n="projects.filterMedical">Medical</button>
+                <button class="filter-btn" data-filter="finance" data-i18n="projects.filterFinance">Finance</button>
+                <button class="filter-btn" data-filter="mlops" data-i18n="projects.filterMLOps">MLOps</button>
+                <button class="filter-btn" data-filter="nlp" data-i18n="projects.filterNLP">NLP</button>
+                <button class="filter-btn" data-filter="computer-vision" data-i18n="projects.filterCV">Computer Vision</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-thumbnail">
+                        <div class="project-thumbnail-placeholder">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                    </div>
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.driveshield.title">DriveShield - Real-time Collision Risk Intelligence</h3>
+                        <span class="project-year" data-i18n="projects.driveshield.year">۲۰۲۵</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/MahdiNavaei/DriveShield" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span>
+                        </a>
+                    </div>
+                    <ul class="project-features" data-i18n-list="projects.driveshield.features"></ul>
+                </div>
+                <div class="project-card" data-filter="recommender">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.recommender.title">Hybrid Retail Recommender System</h3>
+                        <span class="project-year" data-i18n="projects.recommender.year">۲۰۲۴</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/MahdiNavaei/hybrid-retail-recommender" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span>
+                        </a>
+                    </div>
+                    <ul class="project-features" data-i18n-list="projects.recommender.features"></ul>
+                </div>
+                
+                <!-- Freelance Projects -->
+                <div class="project-card" data-filter="rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.scraper.title">Agentic AI Scraper Pro</h3>
+                        <span class="project-year" data-i18n="projects.scraper.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.scraper.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.scraper.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="rag medical">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.ragMedical.title">RAG Medical Assistant</h3>
+                        <span class="project-year" data-i18n="projects.ragMedical.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.ragMedical.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.ragMedical.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="medical">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.voiceScreener.title">Voice Disease Screener</h3>
+                        <span class="project-year" data-i18n="projects.voiceScreener.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.voiceScreener.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.voiceScreener.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="medical">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.pollutionPredictor.title">Pollution Health Predictor</h3>
+                        <span class="project-year" data-i18n="projects.pollutionPredictor.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.pollutionPredictor.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.pollutionPredictor.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="finance">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.forexTrader.title">Forex Auto-Trader Agent</h3>
+                        <span class="project-year" data-i18n="projects.forexTrader.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.forexTrader.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.forexTrader.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="finance recommender">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.cryptoSentiment.title">Crypto Sentiment Recommender</h3>
+                        <span class="project-year" data-i18n="projects.cryptoSentiment.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.cryptoSentiment.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.cryptoSentiment.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.enterpriseRAG.title">Enterprise RAG Support Agent</h3>
+                        <span class="project-year" data-i18n="projects.enterpriseRAG.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.enterpriseRAG.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.enterpriseRAG.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.mlopsOrchestrator.title">Agentic MLOps Orchestrator</h3>
+                        <span class="project-year" data-i18n="projects.mlopsOrchestrator.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.mlopsOrchestrator.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.mlopsOrchestrator.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="recommender rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.personalizedLearning.title">Personalized E-Learning Recommender</h3>
+                        <span class="project-year" data-i18n="projects.personalizedLearning.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.personalizedLearning.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.personalizedLearning.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="recommender rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.adaptiveLearning.title">Adaptive Learning Path Agent</h3>
+                        <span class="project-year" data-i18n="projects.adaptiveLearning.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.adaptiveLearning.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.adaptiveLearning.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.environmentalForecaster.title">Environmental Impact Forecaster</h3>
+                        <span class="project-year" data-i18n="projects.environmentalForecaster.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.environmentalForecaster.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.environmentalForecaster.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="recommender">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.dynamicPricing.title">E-commerce Dynamic Pricing Agent</h3>
+                        <span class="project-year" data-i18n="projects.dynamicPricing.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.dynamicPricing.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.dynamicPricing.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.hrMatching.title">HR Talent Matching Agent</h3>
+                        <span class="project-year" data-i18n="projects.hrMatching.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.hrMatching.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.hrMatching.features"></ul>
+                </div>
+                
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.networkAnomaly.title">Network Anomaly Detection Agent</h3>
+                        <span class="project-year" data-i18n="projects.networkAnomaly.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.networkAnomaly.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.networkAnomaly.features"></ul>
+                </div>
+                
+                <!-- Fraud Detection System -->
+                <div class="project-card" data-filter="finance mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.fraudDetection.title">Fraud Detection System - Real-time Transaction Monitoring</h3>
+                        <span class="project-year" data-i18n="projects.fraudDetection.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.fraudDetection.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.fraudDetection.features"></ul>
+                </div>
+                
+                <!-- Supply Chain Optimization -->
+                <div class="project-card" data-filter="mlops recommender">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.supplyChain.title">Supply Chain Optimization - AI-Powered Logistics Intelligence</h3>
+                        <span class="project-year" data-i18n="projects.supplyChain.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.supplyChain.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.supplyChain.features"></ul>
+                </div>
+                
+                <!-- Customer Churn Prediction -->
+                <div class="project-card" data-filter="recommender mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.churnPrediction.title">Customer Churn Prediction - Retention Analytics Platform</h3>
+                        <span class="project-year" data-i18n="projects.churnPrediction.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.churnPrediction.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.churnPrediction.features"></ul>
+                </div>
+                
+                <!-- Anomaly Detection -->
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.anomalyDetection.title">Anomaly Detection System - Multi-domain Outlier Detection</h3>
+                        <span class="project-year" data-i18n="projects.anomalyDetection.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.anomalyDetection.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.anomalyDetection.features"></ul>
+                </div>
+                
+                <!-- AutoML Pipeline -->
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.automl.title">Agentic AutoML Pipeline - Intelligent Model Generation</h3>
+                        <span class="project-year" data-i18n="projects.automl.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.automl.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.automl.features"></ul>
+                </div>
+                
+                <!-- Model Monitoring Dashboard -->
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.modelMonitoring.title">Agentic Model Monitoring Dashboard - Self-Healing ML System</h3>
+                        <span class="project-year" data-i18n="projects.modelMonitoring.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.modelMonitoring.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.modelMonitoring.features"></ul>
+                </div>
+                
+                <!-- Feature Store -->
+                <div class="project-card" data-filter="mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.featureStore.title">Enterprise Feature Store - Centralized Feature Management</h3>
+                        <span class="project-year" data-i18n="projects.featureStore.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.featureStore.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.featureStore.features"></ul>
+                </div>
+                
+                <!-- Multi-language Translation System -->
+                <div class="project-card" data-filter="nlp rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.translation.title">Multi-language Translation System - Neural MT Pipeline</h3>
+                        <span class="project-year" data-i18n="projects.translation.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.translation.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.translation.features"></ul>
+                </div>
+                
+                <!-- Text Summarization API -->
+                <div class="project-card" data-filter="nlp rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.summarization.title">Text Summarization API - Abstractive & Extractive Summarization</h3>
+                        <span class="project-year" data-i18n="projects.summarization.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.summarization.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.summarization.features"></ul>
+                </div>
+                
+                <!-- Named Entity Recognition -->
+                <div class="project-card" data-filter="nlp">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.ner.title">Named Entity Recognition (NER) - Multi-domain Entity Extraction</h3>
+                        <span class="project-year" data-i18n="projects.ner.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.ner.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.ner.features"></ul>
+                </div>
+                
+                <!-- Sentiment Analysis Dashboard -->
+                <div class="project-card" data-filter="nlp recommender">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.sentiment.title">Sentiment Analysis Dashboard - Real-time Social Media Analytics</h3>
+                        <span class="project-year" data-i18n="projects.sentiment.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.sentiment.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.sentiment.features"></ul>
+                </div>
+                
+                <!-- Question Answering System -->
+                <div class="project-card" data-filter="nlp rag">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.qa.title">Question Answering System - Context-aware Q&A Engine</h3>
+                        <span class="project-year" data-i18n="projects.qa.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.qa.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.qa.features"></ul>
+                </div>
+                
+                <!-- Object Detection System -->
+                <div class="project-card" data-filter="computer-vision mlops">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.objectDetection.title">Object Detection System - Real-time Multi-object Recognition</h3>
+                        <span class="project-year" data-i18n="projects.objectDetection.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.objectDetection.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.objectDetection.features"></ul>
+                </div>
+                
+                <!-- Image Segmentation Pipeline -->
+                <div class="project-card" data-filter="computer-vision medical">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.segmentation.title">Image Segmentation Pipeline - Medical & Satellite Image Analysis</h3>
+                        <span class="project-year" data-i18n="projects.segmentation.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.segmentation.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.segmentation.features"></ul>
+                </div>
+                
+                <!-- Face Recognition/Verification -->
+                <div class="project-card" data-filter="computer-vision">
+                    <div class="project-header">
+                        <h3 class="project-title" data-i18n="projects.faceRecognition.title">Face Recognition/Verification - Biometric Authentication System</h3>
+                        <span class="project-year" data-i18n="projects.faceRecognition.year">۲۰۲۴</span>
+                    </div>
+                    <p class="project-description" data-i18n="projects.faceRecognition.description"></p>
+                    <ul class="project-features" data-i18n-list="projects.faceRecognition.features"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="experience.title">تجربیات کاری</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-i18n="experience.daria.title">Senior AI/ML Engineer</h3>
+                            <span class="timeline-company" data-i18n="experience.daria.company">داریا هم‌راه پایتخت</span>
+                        </div>
+                        <span class="timeline-period" data-i18n="experience.daria.period">تمام‌وقت | تیر ۱۴۰۳ – اکنون</span>
+                        <ul class="timeline-details" data-i18n-list="experience.daria.details"></ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-i18n="experience.educational.title">AI/ML Engineer</h3>
+                            <span class="timeline-company" data-i18n="experience.educational.company">شرکت پژوهش و نوآوری صنایع آموزشی</span>
+                        </div>
+                        <span class="timeline-period" data-i18n="experience.educational.period">تمام‌وقت | آبان ۱۴۰۲ – تیر ۱۴۰۳</span>
+                        <ul class="timeline-details" data-i18n-list="experience.educational.details"></ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-i18n="experience.vaamiran.title">Machine Learning Consultant</h3>
+                            <span class="timeline-company" data-i18n="experience.vaamiran.company">وام‌ایران</span>
+                        </div>
+                        <span class="timeline-period" data-i18n="experience.vaamiran.period">پروژه فریلنس | خرداد ۱۴۰۱ – شهریور ۱۴۰۱</span>
+                        <ul class="timeline-details" data-i18n-list="experience.vaamiran.details"></ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-i18n="experience.diar.title">Data Science Team Lead</h3>
+                            <span class="timeline-company" data-i18n="experience.diar.company">دیار کهن</span>
+                        </div>
+                        <span class="timeline-period" data-i18n="experience.diar.period">تمام‌وقت | شهریور ۱۳۹۷ – اردیبهشت ۱۴۰۱</span>
+                        <ul class="timeline-details" data-i18n-list="experience.diar.details"></ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-i18n="experience.bookcity.title">Data Scientist</h3>
+                            <span class="timeline-company" data-i18n="experience.bookcity.company">بوک‌سیتی آنلاین</span>
+                        </div>
+                        <span class="timeline-period" data-i18n="experience.bookcity.period">پروژه فریلنس | فروردین ۱۳۹۷ – شهریور ۱۳۹۷</span>
+                        <ul class="timeline-details" data-i18n-list="experience.bookcity.details"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="education.title">تحصیلات</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="education-degree" data-i18n="education.masters.degree">کارشناسی ارشد هوش مصنوعی</h3>
+                    <p class="education-school" data-i18n="education.masters.school">دانشگاه آزاد اسلامی</p>
+                    <p class="education-period" data-i18n="education.masters.period">خرداد ۱۴۰۳ – اکنون</p>
+                    <p class="education-location" data-i18n="education.masters.location">تهران، ایران</p>
+                </div>
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="education-degree" data-i18n="education.bachelors.degree">کارشناسی فناوری اطلاعات</h3>
+                    <p class="education-school" data-i18n="education.bachelors.school">دانشگاه علوم و فناوری کاربردی</p>
+                    <p class="education-period" data-i18n="education.bachelors.period">بهمن ۱۴۰۲</p>
+                    <p class="education-location" data-i18n="education.bachelors.location">تهران، ایران</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="languages.title">زبان‌ها</h2>
+            <div class="languages-grid">
+                <div class="language-item">
+                    <span class="language-name" data-i18n="languages.persian">فارسی</span>
+                    <span class="language-level" data-i18n="languages.persianLevel">زبان مادری</span>
+                </div>
+                <div class="language-item">
+                    <span class="language-name" data-i18n="languages.english">انگلیسی</span>
+                    <span class="language-level" data-i18n="languages.englishLevel">Duolingo English Test: 120</span>
+                </div>
+                <div class="language-item">
+                    <span class="language-name" data-i18n="languages.german">آلمانی</span>
+                    <span class="language-level" data-i18n="languages.germanLevel">A2</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="publications.title">انتشارات</h2>
+            <div class="publications-list">
+                <div class="publication-item">
+                    <h3 class="publication-title" data-i18n="publications.pub1.title">Leveraging Machine Learning for Pediatric Appendicitis Diagnosis: A Retrospective Study Integrating Clinical, Laboratory, and Imaging Data</h3>
+                    <p class="publication-authors" data-i18n="publications.pub1.authors">M. Navaei, Z. Doogchi, F. Gholami, M. Kermanizadeh Tavakoli</p>
+                    <p class="publication-journal" data-i18n="publications.pub1.journal">Health Science Reports (Wiley)</p>
+                    <a href="https://doi.org/10.1002/hsr2.70756" target="_blank" class="publication-link">
+                        <i class="fas fa-external-link-alt"></i> <span data-i18n="publications.pub1.link">مشاهده مقاله</span>
+                    </a>
+                </div>
+                <div class="publication-item">
+                    <h3 class="publication-title" data-i18n="publications.pub2.title">Machine Learning Models for Predicting Heart Failure: Unveiling Patterns and Enhancing Precision in Cardiac Risk Assessment</h3>
+                    <p class="publication-authors" data-i18n="publications.pub2.authors">M. Navaei, Z. Doogchi</p>
+                    <p class="publication-journal" data-i18n="publications.pub2.journal">Insights of Cardiovascular Pharmacology Research (ICVPR)</p>
+                    <a href="https://doi.org/10.33140/ICVPR.04.01.02" target="_blank" class="publication-link">
+                        <i class="fas fa-external-link-alt"></i> <span data-i18n="publications.pub2.link">مشاهده مقاله</span>
+                    </a>
+                </div>
+                <div class="publication-item">
+                    <h3 class="publication-title" data-i18n="publications.pub3.title">Forecasting Next-Time-Step Forex Market Stock Prices Using Neural Networks</h3>
+                    <p class="publication-authors" data-i18n="publications.pub3.authors">M. Navaei, M. Pahlevanzadeh</p>
+                    <p class="publication-journal" data-i18n="publications.pub3.journal">Advances in Machine Learning & Artificial Intelligence (AMLAI)</p>
+                    <a href="https://doi.org/10.33140/AMLAI.05.02.09" target="_blank" class="publication-link">
+                        <i class="fas fa-external-link-alt"></i> <span data-i18n="publications.pub3.link">مشاهده مقاله</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="achievements.title">دستاوردها</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <i class="fas fa-trophy"></i>
+                    <h3 data-i18n="achievements.competition">رتبه دوم مسابقه استانی هوش مصنوعی تهران</h3>
+                    <p data-i18n="achievements.competitionYear">۲۰۲۲</p>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-star"></i>
+                    <h3 data-i18n="achievements.elite">عضو بنیاد ملی نخبگان ایران</h3>
+                </div>
+                <div class="achievement-item">
+                    <i class="fab fa-kaggle"></i>
+                    <h3 data-i18n="achievements.kaggle">Kaggle Notebooks Master</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact.title">تماس با من</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:mahdinavaei1367@gmail.com">mahdinavaei1367@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-i18n="contact.location">تهران، ایران</span>
+                    </div>
+                </div>
+                <div class="contact-social">
+                    <a href="https://linkedin.com/in/mahdinavaei" target="_blank" class="contact-social-link">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/MahdiNavaei" target="_blank" class="contact-social-link">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+                    <a href="https://kaggle.com/mahdinavaei" target="_blank" class="contact-social-link">
+                        <i class="fab fa-kaggle"></i>
+                        Kaggle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.copyright">© ۱۴۰۴ مهدی نوایی. تمامی حقوق محفوظ است.</p>
+            <p class="footer-note" data-i18n="footer.tagline">آماده همکاری در پروژه‌های AI/ML و یادگیری ماشین</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="scroll-top" title="بازگشت به بالا" aria-label="بازگشت به بالای صفحه">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="dark-mode-toggle" title="تغییر تم" aria-label="تغییر تم روشن/تاریک" aria-pressed="false">
+        <i class="fas fa-sun" id="darkModeIcon" aria-hidden="true"></i>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-wrapper">
+            <div class="loader">
+                <div class="loader-inner">
+                    <div class="loader-line-wrap">
+                        <div class="loader-line"></div>
+                    </div>
+                    <div class="loader-line-wrap">
+                        <div class="loader-line"></div>
+                    </div>
+                    <div class="loader-line-wrap">
+                        <div class="loader-line"></div>
+                    </div>
+                    <div class="loader-line-wrap">
+                        <div class="loader-line"></div>
+                    </div>
+                    <div class="loader-line-wrap">
+                        <div class="loader-line"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="loading-text" data-i18n="loading.text">در حال بارگذاری...</p>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "مهدی نوایی",
+        "alternateName": "Mahdi Navaei",
+        "jobTitle": "Senior AI/ML Engineer",
+        "description": "Senior AI/ML Engineer با ۷+ سال تجربه در طراحی و تولید سیستم‌های هوشمند",
+        "url": "https://mahdinavaei.github.io",
+        "image": "https://mahdinavaei.github.io/1754071715565.jpg",
+        "email": "mahdinavaei1367@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tehran",
+            "addressCountry": "IR"
+        },
+        "sameAs": [
+            "https://linkedin.com/in/mahdinavaei",
+            "https://github.com/MahdiNavaei",
+            "https://kaggle.com/mahdinavaei"
+        ],
+        "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Deep Learning",
+            "Natural Language Processing",
+            "Python",
+            "Data Science"
+        ],
+        "alumniOf": [
+            {
+                "@type": "EducationalOrganization",
+                "name": "دانشگاه آزاد اسلامی"
+            },
+            {
+                "@type": "EducationalOrganization",
+                "name": "دانشگاه علوم و فناوری کاربردی"
+            }
+        ],
+        "worksFor": {
+            "@type": "Organization",
+            "name": "داریا هم‌راه پایتخت"
+        }
+    }
+    </script>
+
+    <!-- Google Analytics (Optional - uncomment and add your GA4 ID) -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script> -->
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => {
+                        // Service Worker optional - fail silently
+                        console.log('Service Worker registration failed (optional feature)');
+                    });
+            });
+        }
+    </script>
+    
+    <!-- Force Display All Projects -->
+    <script>
+        // Ensure all projects are visible immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.project-card');
+                cards.forEach(card => {
+                    card.style.cssText = 'display: flex !important; opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important;';
+                });
+                console.log(`Force displayed ${cards.length} projects`);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
