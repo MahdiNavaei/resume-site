@@ -18,14 +18,55 @@ const translations = {
             title: "Senior AI/ML Engineer",
             subtitle: "مهندس هوش مصنوعی و یادگیری ماشین با ۷+ سال تجربه",
             location: "تهران، ایران",
-            downloadCV: "دانلود رزومه"
+            downloadCV: "دانلود رزومه",
+            greeting: "سلام، من",
+            status: "آماده همکاری"
         },
         // Stats
         stats: {
             years: "سال تجربه",
             projects: "پروژه",
             publications: "مقاله",
-            satisfaction: "% رضایت"
+            satisfaction: "% رضایت",
+            repos: "ریپازیتوری"
+        },
+        // Featured Projects
+        featured: {
+            badge: "پروژه‌های برجسته",
+            title: "پروژه‌های شاخص",
+            subtitle: "پروژه‌های تولیدی با تاثیر واقعی در کسب‌وکار",
+            aria: {
+                tagline: "Adaptive Reasoning & Intelligent Automation",
+                description: "فریم‌ورک AI تولیدی با معماری شناختی الهام‌گرفته از مغز انسان (Brain/Eye/Hand/Memory)",
+                h1: "Event Sourcing با Kafka",
+                h2: "Vision-first با VLM",
+                h3: "Human-in-the-Loop Safety",
+                h4: "پشتیبانی فارسی/انگلیسی",
+                viewArchitecture: "مشاهده معماری"
+            },
+            driveshield: {
+                tagline: "Real-time Collision Risk Intelligence",
+                description: "پلتفرم پیش‌بینی تصادف با V-JEPA2 Vision Model",
+                m1: "Local Inference",
+                m2: "دوزبانه"
+            },
+            recommender: {
+                tagline: "Production-ready Recommender System",
+                description: "سیستم پیشنهاددهنده هیبریدی با Matrix Factorization",
+                m1: "بهبود Precision"
+            },
+            flowcast: {
+                tagline: "Surge Pricing & ETA Optimization",
+                description: "موتور بهینه‌سازی قیمت‌گذاری پویا و ETA",
+                m1: "دقت ETA",
+                m2: "هزینه لجستیک"
+            },
+            pharma: {
+                tagline: "Multi-Agent Supply Chain AI",
+                description: "سیستم هوشمند مدیریت زنجیره تامین با 4 Agent",
+                m1: "Stockout",
+                m2: "MAPE"
+            }
         },
         // Loading
         loading: {
@@ -39,6 +80,7 @@ const translations = {
         },
         // Skills Section
         skills: {
+            badge: "تخصص‌ها",
             title: "مهارت‌ها و توانایی‌ها",
             categories: {
                 programming: {
@@ -100,6 +142,7 @@ const translations = {
         // Projects Section
         projects: {
             title: "پروژه‌های AI و ML",
+            badge: "پورتفولیو",
             filterAll: "همه",
             filterRAG: "RAG",
             filterRecommender: "Recommender",
@@ -540,6 +583,7 @@ const translations = {
         },
         // Experience Section
         experience: {
+            badge: "سابقه کار",
             title: "تجربیات کاری",
             daria: {
                 title: "Senior AI/ML Engineer",
@@ -652,9 +696,45 @@ const translations = {
             elite: "عضو بنیاد ملی نخبگان ایران",
             kaggle: "Kaggle Notebooks Master"
         },
+        // Testimonials Section
+        testimonials: {
+            badge: "نظرات",
+            title: "نظرات همکاران",
+            githubStats: "آمار GitHub",
+            repos: "ریپازیتوری",
+            commits: "کامیت",
+            stars: "ستاره",
+            years: "سال تجربه",
+            items: [
+                {
+                    text: "مهدی یکی از باهوش‌ترین مهندسین AI است که باهاشون کار کردم. توانایی او در تبدیل مسائل پیچیده کسب‌وکار به راه‌حل‌های ML عملی، بی‌نظیر است.",
+                    name: "مدیر فنی",
+                    role: "داریا هم‌راه پایتخت"
+                },
+                {
+                    text: "همکاری با مهدی در پروژه‌های Computer Vision تجربه فوق‌العاده‌ای بود. دقت و کیفیت کارش همیشه بالاتر از انتظار است.",
+                    name: "مدیر پروژه",
+                    role: "شرکت پژوهش صنایع آموزشی"
+                },
+                {
+                    text: "مهدی به عنوان Team Lead، علاوه بر تخصص فنی، مهارت‌های رهبری قوی و توانایی انتقال دانش به تیم را دارد.",
+                    name: "همکار تیم",
+                    role: "دیار کهن"
+                }
+            ]
+        },
         // Contact Section
         contact: {
+            badge: "ارتباط",
             title: "تماس با من",
+            ctaBadge: "آماده همکاری",
+            ctaTitle: "بیایید با هم پروژه بعدی شما را بسازیم",
+            ctaSubtitle: "به دنبال متخصص AI/ML برای تیم خود هستید؟ من آماده‌ام تا با تجربه ۷+ ساله، راه‌حل‌های هوشمند و مقیاس‌پذیر برای کسب‌وکار شما طراحی کنم.",
+            hireCta: "استخدام من",
+            emailTitle: "ایمیل",
+            locationTitle: "موقعیت",
+            availabilityTitle: "دسترسی",
+            availabilityValue: "آماده فرصت‌های جدید",
             location: "تهران، ایران",
             send: "ارسال پیام",
             sending: "در حال ارسال...",
@@ -691,14 +771,55 @@ const translations = {
             title: "Senior AI/ML Engineer",
             subtitle: "AI/ML Engineer with 7+ years of experience",
             location: "Tehran, Iran",
-            downloadCV: "Download CV"
+            downloadCV: "Download CV",
+            greeting: "Hi, I'm",
+            status: "Open to Opportunities"
         },
         // Stats
         stats: {
             years: "Years Experience",
             projects: "Projects",
             publications: "Publications",
-            satisfaction: "% Satisfaction"
+            satisfaction: "% Satisfaction",
+            repos: "Repositories"
+        },
+        // Featured Projects
+        featured: {
+            badge: "Featured Projects",
+            title: "Flagship Projects",
+            subtitle: "Production-grade projects with real business impact",
+            aria: {
+                tagline: "Adaptive Reasoning & Intelligent Automation",
+                description: "Production AI framework with human-inspired cognitive architecture (Brain/Eye/Hand/Memory)",
+                h1: "Event Sourcing with Kafka",
+                h2: "Vision-first with VLM",
+                h3: "Human-in-the-Loop Safety",
+                h4: "Bilingual EN/FA Support",
+                viewArchitecture: "View Architecture"
+            },
+            driveshield: {
+                tagline: "Real-time Collision Risk Intelligence",
+                description: "ADAS collision prediction platform powered by V-JEPA2 Vision Model",
+                m1: "Local Inference",
+                m2: "Bilingual"
+            },
+            recommender: {
+                tagline: "Production-ready Recommender System",
+                description: "Hybrid recommender system with Matrix Factorization",
+                m1: "Precision Improvement"
+            },
+            flowcast: {
+                tagline: "Surge Pricing & ETA Optimization",
+                description: "Dynamic pricing and ETA optimization engine",
+                m1: "ETA Accuracy",
+                m2: "Logistics Cost"
+            },
+            pharma: {
+                tagline: "Multi-Agent Supply Chain AI",
+                description: "Intelligent supply chain management with 4 specialized Agents",
+                m1: "Stockout",
+                m2: "MAPE"
+            }
         },
         // Loading
         loading: {
@@ -712,6 +833,7 @@ const translations = {
         },
         // Skills Section
         skills: {
+            badge: "Expertise",
             title: "Skills & Abilities",
             categories: {
                 programming: {
@@ -773,6 +895,7 @@ const translations = {
         // Projects Section
         projects: {
             title: "AI Product & ML Engineering Projects",
+            badge: "Portfolio",
             filterAll: "All",
             filterRAG: "RAG",
             filterRecommender: "Recommender",
@@ -1212,6 +1335,7 @@ const translations = {
         },
         // Experience Section
         experience: {
+            badge: "Work History",
             title: "Experience",
             daria: {
                 title: "Senior AI/ML Engineer",
@@ -1324,9 +1448,45 @@ const translations = {
             elite: "Membership in Iran's National Elites Foundation",
             kaggle: "Kaggle Notebooks Master"
         },
+        // Testimonials Section
+        testimonials: {
+            badge: "Testimonials",
+            title: "What Colleagues Say",
+            githubStats: "GitHub Stats",
+            repos: "Repositories",
+            commits: "Commits",
+            stars: "Stars",
+            years: "Years Experience",
+            items: [
+                {
+                    text: "Mahdi is one of the smartest AI engineers I've worked with. His ability to transform complex business problems into practical ML solutions is unparalleled.",
+                    name: "Technical Director",
+                    role: "Daria Hamrah Paytakht"
+                },
+                {
+                    text: "Working with Mahdi on Computer Vision projects was an outstanding experience. The precision and quality of his work always exceeds expectations.",
+                    name: "Project Manager",
+                    role: "Educational Industries R&I Co."
+                },
+                {
+                    text: "As a Team Lead, Mahdi combines strong technical expertise with excellent leadership skills and the ability to mentor and transfer knowledge to the team.",
+                    name: "Team Member",
+                    role: "Diar Kohan"
+                }
+            ]
+        },
         // Contact Section
         contact: {
+            badge: "Connect",
             title: "Contact Me",
+            ctaBadge: "Available for Hire",
+            ctaTitle: "Let's Build Your Next Project Together",
+            ctaSubtitle: "Looking for an AI/ML expert for your team? With 7+ years of experience, I'm ready to design intelligent and scalable solutions for your business.",
+            hireCta: "Hire Me",
+            emailTitle: "Email",
+            locationTitle: "Location",
+            availabilityTitle: "Availability",
+            availabilityValue: "Open to New Opportunities",
             location: "Tehran, Iran",
             send: "Send Message",
             sending: "Sending...",

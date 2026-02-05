@@ -1,5 +1,5 @@
 // Service Worker for Offline Support
-const CACHE_NAME = 'mahdi-navaei-resume-v1';
+const CACHE_NAME = 'mahdi-navaei-resume-v3';
 const urlsToCache = [
     '/',
     '/index.html',

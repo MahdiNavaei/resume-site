@@ -1,16 +1,21 @@
-// Typing Animation
+/* ============================================
+   MAHDI NAVAEI - PROFESSIONAL ANIMATIONS
+   Vanta.js Neural Network + GSAP Animations
+   ============================================ */
+
+// ============================================
+// TYPING ANIMATION
+// ============================================
 const typingTexts = {
-    fa: ['Senior AI/ML Engineer', 'مهندس هوش مصنوعی', 'متخصص یادگیری ماشین'],
-    en: ['Senior AI/ML Engineer', 'AI Specialist', 'Machine Learning Expert']
+    fa: ['Senior AI/ML Engineer', 'مهندس هوش مصنوعی', 'متخصص یادگیری ماشین', 'Agentic AI Developer'],
+    en: ['Senior AI/ML Engineer', 'AI Specialist', 'Machine Learning Expert', 'Agentic AI Developer']
 };
 
-// Use global currentLang from script.js, or get from localStorage if not available
 let currentTextIndex = 0;
 let currentCharIndex = 0;
 let isDeleting = false;
 let typingSpeed = 100;
 
-// Function to get current language
 function getCurrentLang() {
     return typeof currentLang !== 'undefined' ? currentLang : (localStorage.getItem('language') || 'fa');
 }
@@ -34,7 +39,7 @@ function typeText() {
     }
     
     if (!isDeleting && currentCharIndex === currentText.length) {
-        typingSpeed = 2000;
+        typingSpeed = 2500;
         isDeleting = true;
     } else if (isDeleting && currentCharIndex === 0) {
         isDeleting = false;
@@ -45,7 +50,296 @@ function typeText() {
     setTimeout(typeText, typingSpeed);
 }
 
-// Counter Animation for Stats
+// ============================================
+// VANTA.JS NEURAL NETWORK BACKGROUND
+// ============================================
+let vantaEffect = null;
+
+function initVantaBackground() {
+    const vantaContainer = document.getElementById('vanta-bg');
+    if (!vantaContainer || typeof VANTA === 'undefined') {
+        console.log('Vanta.js not loaded or container not found');
+        return;
+    }
+    
+    // Check if mobile or low-end device
+    const isMobile = window.innerWidth < 768;
+    const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4;
+    
+    try {
+        vantaEffect = VANTA.NET({
+            el: vantaContainer,
+            mouseControls: !isMobile,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 0.75,
+            // Ocean Breeze + Cyber colors
+            color: 0x22d3ee,        // Primary cyan
+            backgroundColor: 0x0f0f23, // Dark background
+            points: isMobile || isLowEnd ? 8 : 12,
+            maxDistance: isMobile || isLowEnd ? 20 : 25,
+            spacing: isMobile || isLowEnd ? 18 : 15,
+            showDots: true
+        });
+        console.log('Vanta.js NET background initialized');
+    } catch (error) {
+        console.log('Vanta.js initialization error:', error);
+    }
+}
+
+// ============================================
+// GSAP SCROLL ANIMATIONS
+// ============================================
+function initGSAPAnimations() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        console.log('GSAP not loaded');
+        // Fallback: make sure all elements are visible
+        document.querySelectorAll('.section-header, .featured-card, .project-card, .timeline-item, .skill-category, .education-card, .tech-icon-item, .testimonial-card, .contact-card').forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+        });
+        return;
+    }
+    
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Set default visibility first
+    gsap.set('.section-header, .featured-card, .project-card, .timeline-item, .skill-category, .education-card, .tech-icon-item, .testimonial-card, .contact-card', {
+        opacity: 1,
+        visibility: 'visible'
+    });
+    
+    // Section headers animation
+    gsap.utils.toArray('.section-header').forEach(header => {
+        gsap.from(header, {
+            scrollTrigger: {
+                trigger: header,
+                start: 'top 90%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power3.out'
+        });
+    });
+    
+    // Featured cards stagger animation
+    gsap.utils.toArray('.featured-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            y: 40,
+            opacity: 0,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power3.out'
+        });
+    });
+    
+    // Project cards animation
+    gsap.utils.toArray('.project-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.4,
+            delay: (i % 3) * 0.08,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Timeline items animation
+    gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Skill categories animation
+    gsap.utils.toArray('.skill-category').forEach((cat, i) => {
+        gsap.from(cat, {
+            scrollTrigger: {
+                trigger: cat,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.4,
+            delay: i * 0.08,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Education cards animation
+    gsap.utils.toArray('.education-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            scale: 0.95,
+            opacity: 0,
+            duration: 0.4,
+            delay: i * 0.1,
+            ease: 'back.out(1.5)'
+        });
+    });
+    
+    // Achievement items animation
+    gsap.utils.toArray('.achievement-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 90%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Publication items animation
+    gsap.utils.toArray('.publication-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 90%',
+                toggleActions: 'play none none none'
+            },
+            x: -40,
+            opacity: 0,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Testimonial cards animation
+    gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                toggleActions: 'play none none none'
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.6,
+            delay: i * 0.15,
+            ease: 'power3.out'
+        });
+    });
+    
+    // GitHub stats animation
+    const githubStats = document.querySelector('.github-stats-card');
+    if (githubStats) {
+        gsap.from(githubStats, {
+            scrollTrigger: {
+                trigger: githubStats,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            },
+            scale: 0.95,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+        });
+    }
+    
+    // CTA hero animation
+    const ctaHero = document.querySelector('.cta-hero');
+    if (ctaHero) {
+        gsap.from(ctaHero, {
+            scrollTrigger: {
+                trigger: ctaHero,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            },
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+    }
+    
+    // Contact cards stagger animation
+    gsap.utils.toArray('.contact-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                toggleActions: 'play none none none'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power2.out'
+        });
+    });
+    
+    // Social links animation
+    gsap.utils.toArray('.social-link-card').forEach((link, i) => {
+        gsap.from(link, {
+            scrollTrigger: {
+                trigger: link,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            scale: 0,
+            opacity: 0,
+            duration: 0.4,
+            delay: i * 0.05,
+            ease: 'back.out(1.7)'
+        });
+    });
+    
+    // Radar chart container animation
+    const radarChart = document.querySelector('.radar-chart-container');
+    if (radarChart) {
+        gsap.from(radarChart, {
+            scrollTrigger: {
+                trigger: radarChart,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            },
+            x: -50,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+    }
+    
+    console.log('GSAP ScrollTrigger animations initialized');
+}
+
+// ============================================
+// COUNTER ANIMATION FOR STATS
+// ============================================
 function animateCounter(element, target, duration = 2000) {
     const start = 0;
     const increment = target / (duration / 16);
@@ -54,87 +348,73 @@ function animateCounter(element, target, duration = 2000) {
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
-            element.textContent = target + (target === 98 ? '%' : '+');
+            element.textContent = target + '+';
             clearInterval(timer);
         } else {
-            element.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+            element.textContent = Math.floor(current) + '+';
         }
     }, 16);
 }
 
-// Intersection Observer for Stats
 const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const statNumbers = entry.target.querySelectorAll('.stat-number');
             statNumbers.forEach(stat => {
                 const target = parseInt(stat.getAttribute('data-target'));
-                animateCounter(stat, target);
+                if (target) {
+                    animateCounter(stat, target);
+                }
             });
             statsObserver.unobserve(entry.target);
         }
     });
 }, { threshold: 0.5 });
 
-// Progress Bar Animation
+// ============================================
+// PROGRESS BAR ANIMATION
+// ============================================
 function animateProgressBar(bar) {
     const progress = parseInt(bar.getAttribute('data-progress'));
-    let current = 0;
-    const increment = progress / 50;
-    
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= progress) {
-            bar.style.width = progress + '%';
-            clearInterval(timer);
-        } else {
-            bar.style.width = current + '%';
-        }
-    }, 20);
+    bar.style.width = progress + '%';
 }
 
 const progressObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const progressBars = entry.target.querySelectorAll('.progress-fill');
-            progressBars.forEach(bar => {
+            progressBars.forEach((bar, index) => {
                 if (!bar.classList.contains('animated')) {
                     bar.classList.add('animated');
-                    animateProgressBar(bar);
+                    setTimeout(() => animateProgressBar(bar), index * 100);
                 }
             });
         }
     });
 }, { threshold: 0.3 });
 
-// Project Filter
+// ============================================
+// PROJECT FILTERS
+// ============================================
 function initProjectFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectsGrid = document.querySelector('.projects-grid');
     
-    // Create empty state element
-    const emptyState = document.createElement('div');
-    emptyState.className = 'empty-state';
-    emptyState.style.display = 'none';
-    emptyState.style.textAlign = 'center';
-    emptyState.style.padding = '3rem';
-    emptyState.style.color = 'var(--text-light)';
-    emptyState.setAttribute('role', 'status');
-    emptyState.setAttribute('aria-live', 'polite');
-    const emptyIcon = document.createElement('i');
-    emptyIcon.className = 'fas fa-filter';
-    emptyIcon.style.cssText = 'font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;';
-    emptyIcon.setAttribute('aria-hidden', 'true');
-    const emptyText = document.createElement('p');
-    emptyText.setAttribute('data-i18n', 'projects.noResults');
-    emptyText.textContent = 'هیچ پروژه‌ای یافت نشد';
-    emptyState.appendChild(emptyIcon);
-    emptyState.appendChild(emptyText);
-    if (projectsGrid) {
+    if (!projectsGrid) return;
+    
+    // Create empty state
+    let emptyState = projectsGrid.querySelector('.empty-state');
+    if (!emptyState) {
+        emptyState = document.createElement('div');
+        emptyState.className = 'empty-state';
+        emptyState.style.display = 'none';
+        emptyState.innerHTML = `
+            <i class="fas fa-filter"></i>
+            <p data-i18n="projects.noResults">هیچ پروژه‌ای یافت نشد</p>
+        `;
         projectsGrid.appendChild(emptyState);
     }
     
-    // Function to filter projects
     function filterProjects(filter) {
         const projectCards = document.querySelectorAll('.project-card');
         let visibleCount = 0;
@@ -142,21 +422,13 @@ function initProjectFilters() {
         projectCards.forEach(card => {
             const cardFilterAttr = card.getAttribute('data-filter');
             
-            // Handle cards without data-filter attribute
             if (!cardFilterAttr) {
                 if (filter === 'all') {
                     card.style.display = 'flex';
                     card.style.opacity = '1';
-                    card.style.visibility = 'visible';
-                    card.style.transform = 'translateY(0)';
                     visibleCount++;
                 } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                        card.style.visibility = 'hidden';
-                    }, 300);
+                    card.style.display = 'none';
                 }
                 return;
             }
@@ -166,78 +438,32 @@ function initProjectFilters() {
             if (filter === 'all' || cardFilters.includes(filter)) {
                 card.style.display = 'flex';
                 card.style.opacity = '1';
-                card.style.visibility = 'visible';
-                card.style.transform = 'translateY(0)';
                 visibleCount++;
             } else {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                setTimeout(() => {
-                    card.style.display = 'none';
-                    card.style.visibility = 'hidden';
-                }, 300);
+                card.style.display = 'none';
             }
         });
         
-        // Show/hide empty state
-        if (emptyState && projectsGrid) {
-            if (visibleCount === 0) {
-                emptyState.style.display = 'block';
-            } else {
-                emptyState.style.display = 'none';
-            }
+        if (emptyState) {
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
         }
     }
     
-    // Initialize: show all projects by default
-    // Force show all projects on page load - IMMEDIATE with !important equivalent
-    const allCards = document.querySelectorAll('.project-card');
-    allCards.forEach((card, index) => {
-        // Use setProperty with important flag
-        card.style.setProperty('display', 'flex', 'important');
-        card.style.setProperty('opacity', '1', 'important');
-        card.style.setProperty('visibility', 'visible', 'important');
-        card.style.setProperty('transform', 'translateY(0)', 'important');
-        // Remove any conflicting styles
-        card.style.removeProperty('display');
-        card.style.removeProperty('opacity');
-        card.style.removeProperty('visibility');
-        card.style.removeProperty('transform');
-        // Set again without important (browser may not support important in JS)
-        card.style.display = 'flex';
-        card.style.opacity = '1';
-        card.style.visibility = 'visible';
-        card.style.transform = 'translateY(0)';
-    });
-    console.log(`Total projects found: ${allCards.length}`);
-    
-    // Also call filter function to ensure proper initialization
-    setTimeout(() => {
-        filterProjects('all');
-        // Double check after filter
-        const checkCards = document.querySelectorAll('.project-card');
-        checkCards.forEach(card => {
-            if (card.style.display === 'none' || window.getComputedStyle(card).display === 'none') {
-                card.style.display = 'flex';
-                card.style.opacity = '1';
-                card.style.visibility = 'visible';
-            }
-        });
-    }, 50);
+    // Show all on load
+    filterProjects('all');
     
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
-            // Remove active class from all buttons
             filterButtons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');
-            
-            const filter = button.getAttribute('data-filter');
-            filterProjects(filter);
+            filterProjects(button.getAttribute('data-filter'));
         });
     });
 }
 
-// Scroll Progress Bar
+// ============================================
+// SCROLL PROGRESS BAR
+// ============================================
 function initScrollProgress() {
     const progressBar = document.getElementById('scrollProgress');
     if (!progressBar) return;
@@ -249,405 +475,401 @@ function initScrollProgress() {
     });
 }
 
-// Particles Background
-function initParticles() {
-    const canvas = document.getElementById('particlesCanvas');
-    if (!canvas) return;
-    
-    // Check if device can handle particles (reduce on mobile/low-end devices)
-    const isMobile = window.innerWidth < 768;
-    const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4;
-    
-    if (isMobile || isLowEnd) {
-        // Disable particles on low-end devices for better performance
-        canvas.style.display = 'none';
-        return;
-    }
-    
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    const particles = [];
-    // Reduce particle count for better performance
-    const particleCount = 30;
-    
-    class Particle {
-        constructor() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 3 + 1;
-            this.speedX = Math.random() * 2 - 1;
-            this.speedY = Math.random() * 2 - 1;
-            this.opacity = Math.random() * 0.5 + 0.2;
-        }
-        
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-            
-            if (this.x > canvas.width) this.x = 0;
-            if (this.x < 0) this.x = canvas.width;
-            if (this.y > canvas.height) this.y = 0;
-            if (this.y < 0) this.y = canvas.height;
-        }
-        
-        draw() {
-            ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-    
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        particles.forEach(particle => {
-            particle.update();
-            particle.draw();
-        });
-        
-        // Draw connections
-        particles.forEach((particle, i) => {
-            particles.slice(i + 1).forEach(otherParticle => {
-                const dx = particle.x - otherParticle.x;
-                const dy = particle.y - otherParticle.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < 150) {
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${0.2 * (1 - distance / 150)})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(particle.x, particle.y);
-                    ctx.lineTo(otherParticle.x, otherParticle.y);
-                    ctx.stroke();
-                }
-            });
-        });
-        
-        requestAnimationFrame(animate);
-    }
-    
-    animate();
-    
-    window.addEventListener('resize', () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    });
-}
-
-// Loading Screen
+// ============================================
+// LOADING SCREEN
+// ============================================
 function initLoadingScreen() {
     const loadingScreen = document.getElementById('loadingScreen');
     if (!loadingScreen) return;
-    
-    let hideTimeout;
     
     const hideLoading = () => {
         loadingScreen.style.opacity = '0';
         setTimeout(() => {
             loadingScreen.style.display = 'none';
-            loadingScreen.setAttribute('aria-hidden', 'true');
         }, 500);
     };
     
-    // Check if page is already loaded
     if (document.readyState === 'complete') {
-        hideTimeout = setTimeout(hideLoading, 500);
+        setTimeout(hideLoading, 800);
         return;
     }
     
-    // Wait for page to load
     window.addEventListener('load', () => {
-        if (hideTimeout) clearTimeout(hideTimeout);
-        hideTimeout = setTimeout(hideLoading, 500);
+        setTimeout(hideLoading, 800);
     });
     
-    // Fallback: hide after 2 seconds regardless (reduced from 3)
+    // Fallback
     setTimeout(() => {
         if (loadingScreen.style.display !== 'none') {
-            if (hideTimeout) clearTimeout(hideTimeout);
             hideLoading();
         }
-    }, 2000);
+    }, 3000);
 }
 
-// Contact Form with Real Validation
-function initContactForm() {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-    
-    const nameInput = document.getElementById('contactName');
-    const emailInput = document.getElementById('contactEmail');
-    const subjectInput = document.getElementById('contactSubject');
-    const messageInput = document.getElementById('contactMessage');
-    const formMessage = document.getElementById('formMessage');
-    
-    // Real-time validation
-    function validateEmail(email) {
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    }
-    
-    function validateName(name) {
-        return name.trim().length >= 2;
-    }
-    
-    function validateMessage(message) {
-        return message.trim().length >= 10;
-    }
-    
-    function showFieldError(input, message) {
-        input.style.borderColor = '#ef4444';
-        const errorMsg = input.parentElement.querySelector('.field-error');
-        if (errorMsg) {
-            errorMsg.textContent = message;
-        } else {
-            const error = document.createElement('span');
-            error.className = 'field-error';
-            error.textContent = message;
-            error.style.cssText = 'color: #ef4444; font-size: 0.85rem; display: block; margin-top: 0.25rem;';
-            input.parentElement.appendChild(error);
-        }
-    }
-    
-    function clearFieldError(input) {
-        input.style.borderColor = '';
-        const errorMsg = input.parentElement.querySelector('.field-error');
-        if (errorMsg) {
-            errorMsg.remove();
-        }
-    }
-    
-    // Real-time validation listeners
-    nameInput.addEventListener('blur', () => {
-        if (!validateName(nameInput.value)) {
-            showFieldError(nameInput, 'نام باید حداقل ۲ کاراکتر باشد');
-        } else {
-            clearFieldError(nameInput);
-        }
-    });
-    
-    emailInput.addEventListener('blur', () => {
-        if (!validateEmail(emailInput.value)) {
-            showFieldError(emailInput, 'لطفاً یک ایمیل معتبر وارد کنید');
-        } else {
-            clearFieldError(emailInput);
-        }
-    });
-    
-    messageInput.addEventListener('blur', () => {
-        if (!validateMessage(messageInput.value)) {
-            showFieldError(messageInput, 'پیام باید حداقل ۱۰ کاراکتر باشد');
-        } else {
-            clearFieldError(messageInput);
-        }
-    });
-    
-    // Form submission
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Clear previous messages
-        formMessage.textContent = '';
-        formMessage.className = 'form-message';
-        
-        // Validate all fields
-        let isValid = true;
-        
-        if (!validateName(nameInput.value)) {
-            showFieldError(nameInput, 'نام باید حداقل ۲ کاراکتر باشد');
-            isValid = false;
-        }
-        
-        if (!validateEmail(emailInput.value)) {
-            showFieldError(emailInput, 'لطفاً یک ایمیل معتبر وارد کنید');
-            isValid = false;
-        }
-        
-        if (!validateMessage(messageInput.value)) {
-            showFieldError(messageInput, 'پیام باید حداقل ۱۰ کاراکتر باشد');
-            isValid = false;
-        }
-        
-        if (!isValid) {
-            formMessage.textContent = 'لطفاً تمام فیلدها را به درستی پر کنید';
-            formMessage.className = 'form-message error';
-            return;
-        }
-        
-        const submitBtn = form.querySelector('.btn-submit');
-        const originalText = submitBtn.innerHTML;
-        const lang = getCurrentLang();
-        const sendingText = getTranslation('contact.sending', lang);
-        const successText = getTranslation('contact.success', lang);
-        const errorText = getTranslation('contact.error', lang);
-        
-        // Show sending state
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>${sendingText}</span> <i class="fas fa-spinner fa-spin"></i>`;
-        
-        // Get form data
-        const formData = {
-            name: nameInput.value.trim(),
-            email: emailInput.value.trim(),
-            subject: subjectInput.value.trim() || 'بدون موضوع',
-            message: messageInput.value.trim()
-        };
-        
-        // Form submission (you can use Formspree, EmailJS, or your own backend)
-        try {
-            // Option 1: Using Formspree (uncomment and add your form ID)
-            // const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify(formData)
-            // });
-            
-            // Option 2: Using EmailJS (uncomment and configure)
-            // emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formData)
-            //     .then(() => { ... });
-            
-            // Simulate API call for now
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
-            formMessage.textContent = successText;
-            formMessage.className = 'form-message success';
-            form.reset();
-            
-            // Clear all field errors
-            [nameInput, emailInput, subjectInput, messageInput].forEach(clearFieldError);
-            
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-            
-            setTimeout(() => {
-                formMessage.textContent = '';
-                formMessage.className = 'form-message';
-            }, 5000);
-        } catch (error) {
-            formMessage.textContent = errorText + ': ' + error.message;
-            formMessage.className = 'form-message error';
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    });
-}
-
-// Dark Mode
+// ============================================
+// DARK MODE
+// ============================================
 function initDarkMode() {
     const darkModeToggle = document.getElementById('darkModeToggle');
     const darkModeIcon = document.getElementById('darkModeIcon');
     const html = document.documentElement;
     
-    // Load saved theme (default: dark)
+    if (!darkModeToggle) return;
+    
     const savedTheme = localStorage.getItem('theme') || 'dark';
     const isDark = savedTheme === 'dark';
     
     if (isDark) {
         html.classList.add('dark-mode');
-        darkModeIcon.classList.remove('fa-moon');
-        darkModeIcon.classList.add('fa-sun');
+        html.classList.remove('light-mode');
+        if (darkModeIcon) {
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+        }
+    } else {
+        html.classList.remove('dark-mode');
+        html.classList.add('light-mode');
+        if (darkModeIcon) {
+            darkModeIcon.classList.remove('fa-sun');
+            darkModeIcon.classList.add('fa-moon');
+        }
     }
     
     darkModeToggle.setAttribute('aria-pressed', isDark);
     
     darkModeToggle.addEventListener('click', () => {
-        const isNowDark = html.classList.toggle('dark-mode');
-        
-        darkModeToggle.setAttribute('aria-pressed', isNowDark);
+        const isNowDark = !html.classList.contains('light-mode');
         
         if (isNowDark) {
-            localStorage.setItem('theme', 'dark');
-            darkModeIcon.classList.remove('fa-moon');
-            darkModeIcon.classList.add('fa-sun');
-        } else {
+            // Switch to light
+            html.classList.remove('dark-mode');
+            html.classList.add('light-mode');
             localStorage.setItem('theme', 'light');
-            darkModeIcon.classList.remove('fa-sun');
-            darkModeIcon.classList.add('fa-moon');
+            if (darkModeIcon) {
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+            }
+            darkModeToggle.setAttribute('aria-pressed', 'false');
+        } else {
+            // Switch to dark
+            html.classList.add('dark-mode');
+            html.classList.remove('light-mode');
+            localStorage.setItem('theme', 'dark');
+            if (darkModeIcon) {
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+            }
+            darkModeToggle.setAttribute('aria-pressed', 'true');
         }
+        
+        // Reinitialize Vanta with new colors if needed
+        if (vantaEffect) {
+            vantaEffect.destroy();
+            initVantaBackground();
+        }
+        
+        // Update radar chart theme
+        updateRadarChartTheme();
     });
 }
 
-// Parallax Effect - DISABLED to allow hero to scroll normally
-function initParallax() {
-    // Parallax disabled - hero should scroll normally and completely exit viewport
-    // const hero = document.querySelector('.hero');
-    // if (!hero) return;
-    // 
-    // window.addEventListener('scroll', () => {
-    //     const scrolled = window.pageYOffset;
-    //     const rate = scrolled * 0.5;
-    //     hero.style.transform = `translateY(${rate}px)`;
-    // });
+// ============================================
+// MAGNETIC BUTTONS (Micro-interaction)
+// ============================================
+function initMagneticButtons() {
+    const magneticElements = document.querySelectorAll('.magnetic-btn');
+    
+    magneticElements.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            el.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+        });
+        
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = 'translate(0, 0)';
+        });
+    });
 }
 
-// Initialize all animations
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize loading screen first
-    initLoadingScreen();
+// ============================================
+// FEATURED CARDS HOVER EFFECT
+// ============================================
+function initFeaturedCardsEffect() {
+    const cards = document.querySelectorAll('.featured-card');
     
-    // Start typing animation after a delay
-    setTimeout(() => {
-        typeText();
-    }, 1500);
-    
-    // Observe stats section
-    const statsSection = document.querySelector('.hero-stats');
-    if (statsSection) {
-        statsObserver.observe(statsSection);
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            
+            card.style.setProperty('--mouse-x', `${x}%`);
+            card.style.setProperty('--mouse-y', `${y}%`);
+        });
+    });
+}
+
+// ============================================
+// SKILL RADAR CHART
+// ============================================
+let skillRadarChart = null;
+
+function initSkillRadarChart() {
+    const ctx = document.getElementById('skillRadarChart');
+    if (!ctx || typeof Chart === 'undefined') {
+        console.log('Chart.js not loaded or canvas not found');
+        return;
     }
     
-    // Observe progress bars
-    const skillsSection = document.querySelector('#skills');
-    if (skillsSection) {
-        progressObserver.observe(skillsSection);
+    const isDarkMode = document.documentElement.classList.contains('dark-mode') || 
+                       !document.documentElement.classList.contains('light-mode');
+    
+    const colors = {
+        primary: '#22d3ee',
+        secondary: '#a855f7',
+        text: isDarkMode ? '#f1f5f9' : '#1e293b',
+        grid: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+    };
+    
+    const data = {
+        labels: [
+            'Deep Learning',
+            'LLMs & RAG',
+            'MLOps',
+            'Data Engineering',
+            'Computer Vision',
+            'NLP'
+        ],
+        datasets: [{
+            label: 'Expertise',
+            data: [92, 93, 85, 90, 80, 90],
+            fill: true,
+            backgroundColor: 'rgba(34, 211, 238, 0.15)',
+            borderColor: colors.primary,
+            borderWidth: 2,
+            pointBackgroundColor: colors.primary,
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: colors.primary,
+            pointRadius: 5,
+            pointHoverRadius: 8
+        }, {
+            label: 'Experience',
+            data: [88, 90, 80, 88, 75, 87],
+            fill: true,
+            backgroundColor: 'rgba(168, 85, 247, 0.1)',
+            borderColor: colors.secondary,
+            borderWidth: 2,
+            pointBackgroundColor: colors.secondary,
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: colors.secondary,
+            pointRadius: 4,
+            pointHoverRadius: 7
+        }]
+    };
+    
+    const config = {
+        type: 'radar',
+        data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: colors.text,
+                        font: {
+                            family: "'Inter', 'Vazirmatn', sans-serif",
+                            size: 12
+                        },
+                        padding: 20,
+                        usePointStyle: true
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 15, 35, 0.95)',
+                    titleColor: '#f1f5f9',
+                    bodyColor: '#94a3b8',
+                    borderColor: 'rgba(34, 211, 238, 0.3)',
+                    borderWidth: 1,
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: {
+                        family: "'Inter', sans-serif",
+                        size: 14,
+                        weight: 600
+                    },
+                    bodyFont: {
+                        family: "'JetBrains Mono', monospace",
+                        size: 12
+                    },
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.dataset.label}: ${context.raw}%`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100,
+                    min: 0,
+                    ticks: {
+                        stepSize: 20,
+                        color: colors.text,
+                        backdropColor: 'transparent',
+                        font: {
+                            family: "'JetBrains Mono', monospace",
+                            size: 10
+                        }
+                    },
+                    grid: {
+                        color: colors.grid,
+                        circular: true
+                    },
+                    angleLines: {
+                        color: colors.grid
+                    },
+                    pointLabels: {
+                        color: colors.text,
+                        font: {
+                            family: "'Inter', 'Vazirmatn', sans-serif",
+                            size: 11,
+                            weight: 500
+                        }
+                    }
+                }
+            },
+            animation: {
+                duration: 1500,
+                easing: 'easeOutQuart'
+            },
+            interaction: {
+                intersect: false,
+                mode: 'nearest'
+            }
+        }
+    };
+    
+    skillRadarChart = new Chart(ctx, config);
+    console.log('Skill Radar Chart initialized');
+}
+
+// Update chart colors on theme change
+function updateRadarChartTheme() {
+    if (!skillRadarChart) return;
+    
+    const isDarkMode = document.documentElement.classList.contains('dark-mode') || 
+                       !document.documentElement.classList.contains('light-mode');
+    
+    const textColor = isDarkMode ? '#f1f5f9' : '#1e293b';
+    const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+    
+    skillRadarChart.options.plugins.legend.labels.color = textColor;
+    skillRadarChart.options.scales.r.ticks.color = textColor;
+    skillRadarChart.options.scales.r.pointLabels.color = textColor;
+    skillRadarChart.options.scales.r.grid.color = gridColor;
+    skillRadarChart.options.scales.r.angleLines.color = gridColor;
+    
+    skillRadarChart.update();
+}
+
+// ============================================
+// TECH STACK ICONS ANIMATION
+// ============================================
+function initTechStackAnimation() {
+    const techIcons = document.querySelectorAll('.tech-icon-item');
+    if (!techIcons.length) {
+        console.log('No tech icons found');
+        return;
     }
     
-    // Initialize features
-    initProjectFilters();
-    initScrollProgress();
-    initParticles();
-    // initContactForm(); // Contact form removed
-    initDarkMode();
-    initParallax();
+    // Ensure visibility first
+    techIcons.forEach(icon => {
+        icon.style.opacity = '1';
+        icon.style.visibility = 'visible';
+    });
     
-    // Update typing text when language changes
-    const langToggle = document.getElementById('langToggle');
-    if (langToggle) {
-        langToggle.addEventListener('click', () => {
-            setTimeout(() => {
-                // Reset typing animation when language changes
-                currentTextIndex = 0;
-                currentCharIndex = 0;
-                isDeleting = false;
-            }, 300);
+    // Add stagger animation on scroll
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.set('.tech-icon-item', { opacity: 1, visibility: 'visible' });
+        gsap.from('.tech-icon-item', {
+            scrollTrigger: {
+                trigger: '.tech-stack-showcase',
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            y: 20,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.04,
+            ease: 'back.out(1.5)'
         });
     }
-});
-
-// Also initialize when window loads (fallback)
-window.addEventListener('load', () => {
-    initLoadingScreen();
-});
-
-// Helper function to get translation
-function getTranslation(key, lang) {
-    if (typeof translations === 'undefined') return key;
-    const keys = key.split('.');
-    let value = translations[lang];
-    for (const k of keys) {
-        value = value?.[k];
-    }
-    return value || key;
+    
+    // Add hover ripple effect
+    techIcons.forEach(icon => {
+        icon.addEventListener('mouseenter', () => {
+            icon.style.animation = 'none';
+            setTimeout(() => {
+                icon.style.animation = '';
+            }, 10);
+        });
+    });
+    
+    console.log('Tech Stack animation initialized with', techIcons.length, 'icons');
 }
 
-// Reset typing animation
+// ============================================
+// INITIALIZE ALL ANIMATIONS
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+    // Loading screen first
+    initLoadingScreen();
+    
+    // Initialize after short delay
+    setTimeout(() => {
+        // Vanta.js background
+        initVantaBackground();
+        
+        // Typing animation
+        typeText();
+        
+        // GSAP animations
+        initGSAPAnimations();
+        
+        // Stats observer
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+        
+        // Progress bars observer
+        const skillsSection = document.querySelector('#skills');
+        if (skillsSection) {
+            progressObserver.observe(skillsSection);
+        }
+        
+        // Other initializations
+        initProjectFilters();
+        initScrollProgress();
+        initDarkMode();
+        initMagneticButtons();
+        initFeaturedCardsEffect();
+        initSkillRadarChart();
+        initTechStackAnimation();
+        
+        console.log('All animations initialized');
+    }, 500);
+});
+
+// Reset typing animation on language change
 window.resetTypingAnimation = function() {
     currentTextIndex = 0;
     currentCharIndex = 0;
@@ -659,3 +881,16 @@ window.resetTypingAnimation = function() {
     }
 };
 
+// Handle window resize for Vanta
+window.addEventListener('resize', () => {
+    if (vantaEffect) {
+        vantaEffect.resize();
+    }
+});
+
+// Cleanup on page unload
+window.addEventListener('beforeunload', () => {
+    if (vantaEffect) {
+        vantaEffect.destroy();
+    }
+});
