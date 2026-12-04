@@ -47,6 +47,8 @@ const persian = local(faPair ? 'fa/' + pagePath : 'fa/');
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={portrait} />
     <meta name="twitter:card" content="summary" />
+    {!notFound && canonical.href === 'https://mahdinavaei.github.io/resume-site/' &&
+      <meta name="google-site-verification" content="kByrKZ6N4lOSnpRznx-DlWT178W5AknLaOAssG-oYyQ" />}
     {!notFound && pagePath === '' && <ProfileMetadata canonical={canonical} language="en" />}
   </head>
   <body>
