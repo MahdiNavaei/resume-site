@@ -21,6 +21,10 @@ const navigation = [
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const portrait = new URL(local('portrait.jpg'), Astro.site);
+const pagePath = Astro.url.pathname.replace(local(), '');
+const faPair = ['', 'work/', 'research/'].includes(pagePath);
+const persian = local(faPair ? 'fa/' + pagePath : 'fa/');
+
 ---
 <!doctype html>
 <html lang="en">
@@ -31,6 +35,10 @@ const portrait = new URL(local('portrait.jpg'), Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f8f6f1" />
     {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {faPair && !notFound && <>
+      <link rel="alternate" hreflang="en" href={canonical} />
+      <link rel="alternate" hreflang="fa" href={new URL(persian, Astro.site)} />
+    </>}
     <link rel="icon" href={local('favicon.png')} type="image/png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -48,7 +56,10 @@ const portrait = new URL(local('portrait.jpg'), Astro.site);
           {navigation.map((item) => <a href={item.url} aria-current={active === item.title ? 'page' : undefined}>{item.title}</a>)}
           <a class="mobile-contact" href={local('contact/')} aria-current={active === 'Contact' ? 'page' : undefined}>Contact</a>
         </nav>
-        <a class="header-contact" href={local('contact/')} aria-current={active === 'Contact' ? 'page' : undefined}>Contact</a>
+        <div class="header-actions">
+          <a class="language-switch" href={persian} lang="fa" hreflang="fa">فارسی</a>
+          <a class="header-contact" href={local('contact/')} aria-current={active === 'Contact' ? 'page' : undefined}>Contact</a>
+        </div>
       </div>
     </header>
     <main id="main-content"><slot /></main>

@@ -1,0 +1,50 @@
+---
+import PersianLayout from '../../layouts/PersianLayout.astro';
+import { local, profile } from '../../site';
+---
+<PersianLayout title="مهدی نوایی | مهندس ارشد هوش مصنوعی و یادگیری ماشین" description="نمونه کارها و تجربه مهدی نوایی در ساخت و راه‌اندازی سامانه‌های هوش مصنوعی، مدل‌های زبانی و سیستم‌های پیشنهاددهنده.">
+  <section class="hero shell fa-hero" aria-labelledby="home-title">
+    <div>
+      <p class="eyebrow">مهندس ارشد هوش مصنوعی و یادگیری ماشین</p>
+      <h1 id="home-title">مهدی نوایی</h1>
+      <p class="fa-lead">بیش از هفت سال است که روی پروژه‌های یادگیری ماشین کار می‌کنم. بیشتر کارم ساخت سامانه‌هایی بوده که تیم‌ها بتوانند در کار روزمره از آن‌ها استفاده کنند، از پیشنهاد محصول گرفته تا جست‌وجو در اسناد و راه‌اندازی مدل‌های زبانی داخل سازمان.</p>
+      <div class="actions">
+        <a class="button button-primary" href={local('fa/work/')}>دیدن نمونه کارها</a>
+        <a class="button button-secondary" href={local('fa/#contact')}>گفت‌وگو برای همکاری</a>
+      </div>
+      <div class="document-links">
+        <a href={local('cv/engineering.pdf')}>دانلود رزومه کاری <span>(انگلیسی)</span></a>
+        <a href={local('fa/research/')}>پژوهش و مقاله‌ها</a>
+      </div>
+    </div>
+    <img class="hero-portrait" src={local('portrait.jpg')} alt="مهدی نوایی" width="800" height="800" />
+  </section>
+
+  <section class="shell section" aria-labelledby="experience">
+    <div class="section-heading"><h2 id="experience">تجربه کاری</h2></div>
+    <div class="fa-experience">
+      <article><h3>تاژان سیستم <span>مدیر هوش مصنوعی</span></h3><p>طراحی و راه‌اندازی زیرساخت مدل‌های زبانی داخل سازمان، با تمرکز بر سطح دسترسی تیم‌ها، انتخاب مدل و ثبت مصرف.</p></article>
+      <article><h3><bdi lang="en">Picnic</bdi> <span>مهندس ارشد یادگیری ماشین، پاره‌وقت</span></h3><p>کار روی سیستم پیشنهاد محصول، از آماده‌سازی داده‌های رفتاری تا ارزیابی پیشنهادها و ارائه آن‌ها به کاربر.</p></article>
+      <article><h3>داریا همراه پایتخت <span>مهندس ارشد هوش مصنوعی</span></h3><p>ساخت سامانه جست‌وجو و پاسخ‌گویی بر اساس اسناد و ابزار تبدیل پرسش‌های فارسی به کوئری <bdi lang="en">SQL</bdi>.</p></article>
+    </div>
+  </section>
+
+  <div class="research-band">
+    <section class="shell section fa-band" aria-labelledby="projects">
+      <div class="section-heading"><h2 id="projects">نمونه کارهای منتخب</h2></div>
+      <div class="work-grid">
+        <article class="panel"><h3>درگاه مدل‌های زبانی سازمان</h3><p>یک مسیر مشترک برای دسترسی برنامه‌ها به مدل‌های زبانی، با امکان کنترل دسترسی و ثبت مصرف هر تیم.</p><a class="text-link" href={local('fa/work/#gateway')}>نقش من و تصمیم‌های فنی</a></article>
+        <article class="panel"><h3>سیستم پیشنهاد محصول</h3><p>ترکیب رفتار کاربران و مشخصات کالا برای رتبه‌بندی پیشنهادها. در ارزیابی آفلاین، مدل ترکیبی از روش پایه بهتر عمل کرد.</p><a class="text-link" href={local('fa/work/#recommender')}>نتیجه ارزیابی و کد پروژه</a></article>
+      </div>
+    </section>
+  </div>
+
+  <section class="shell section fa-band" id="contact" aria-labelledby="contact-title">
+    <div class="section-heading"><h2 id="contact-title">راه ارتباطی</h2></div>
+    <p class="fa-lead">اگر برای ساخت یا راه‌اندازی یک سامانه هوش مصنوعی دنبال همکار هستید، خوشحال می‌شوم درباره مسئله و شرایط همکاری صحبت کنیم.</p>
+    <div class="actions">
+      <a class="button button-primary" href={'mailto:' + profile.email}>ارسال ایمیل</a>
+      <a class="button button-secondary" href={profile.linkedin}>پیام در لینکدین</a>
+    </div>
+  </section>
+</PersianLayout>

@@ -52,6 +52,8 @@ p { color: var(--body); }
 .navigation { display: flex; align-items: center; gap: clamp(1.05rem, 3.1vw, 2.45rem); }
 .navigation a, .footer-links a { text-decoration: none; color: var(--body); font-size: .91rem; font-weight: 670; }
 .navigation a:hover, .footer-links a:hover, .navigation a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: .35em; }
+.header-actions { display: flex; gap: .55rem; align-items: center; justify-self: end; }
+.language-switch { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .5rem; font-family: Tahoma, sans-serif; font-size: .95rem; font-weight: 700; text-underline-offset: .2em; }
 .header-contact { justify-self: end; padding: .48rem .91rem; border: 1px solid #b6baae; border-radius: 6px; font-size: .89rem; font-weight: 720; text-decoration: none; }
 .header-contact:hover, .header-contact[aria-current] { background: white; border-color: var(--ink); }
 .mobile-contact { display: none; }

@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/vazirmatn';
+import '../styles/site.css';
+import '../styles/persian.css';
+import { local, profile } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  page?: 'home' | 'work' | 'research';
+}
+const { title, description, page = 'home' } = Astro.props;
+const english = local({ home: '', work: 'work/', research: 'research/' }[page]);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pages = [
+  { id: 'work', label: 'نمونه کارها', url: local('fa/work/') },
+  { id: 'research', label: 'پژوهش و مقاله‌ها', url: local('fa/research/') },
+];
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f6f1" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fa" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(english, Astro.site)} />
+    <link rel="icon" href={local('favicon.png')} type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(local('portrait.jpg'), Astro.site)} />
+  </head>
+  <body class="fa-site">
+    <a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="site-header">
+      <div class="shell fa-header">
+        <a class="brand" href={local('fa/')}><span class="mark" dir="ltr" aria-hidden="true">mn<span>.</span></span>مهدی نوایی</a>
+        <nav class="fa-nav" aria-label="منوی اصلی">
+          {pages.map((item) => <a href={item.url} aria-current={page === item.id ? 'page' : undefined}>{item.label}</a>)}
+          <a href={local('fa/#contact')}>تماس</a>
+        </nav>
+        <a class="lang-link" href={english} lang="en" hreflang="en">English</a>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={local('fa/')}>مهدی نوایی</a>
+        <div class="footer-links">
+          <a href={'mailto:' + profile.email}>ایمیل</a>
+          <a href={profile.github} lang="en">GitHub</a>
+          <a href={profile.linkedin} lang="en">LinkedIn</a>
+          <a href={profile.orcid} lang="en">ORCID</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

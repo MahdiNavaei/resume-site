@@ -1,0 +1,31 @@
+---
+import PersianLayout from '../../../layouts/PersianLayout.astro';
+import { links, local, papers, profile } from '../../../site';
+const titles = ['کاربرد یادگیری ماشین در تشخیص آپاندیسیت کودکان', 'مدل‌های یادگیری ماشین برای پیش‌بینی نارسایی قلبی', 'پیش‌بینی قیمت در گام بعد در بازار ارز با شبکه‌های عصبی'];
+---
+<PersianLayout page="research" title="پژوهش و مقاله‌ها | مهدی نوایی" description="پایان‌نامه پیش‌بینی آلودگی هوا در تهران، پروژه پیش‌بینی خطر عفونت بیمارستانی و مقاله‌های مهدی نوایی.">
+  <div class="shell page-frame">
+    <header class="page-intro">
+      <h1>پژوهش و مقاله‌ها</h1>
+      <p class="page-deck">در کار پژوهشی‌ام بررسی می‌کنم مدل‌ها در شرایطی که داده‌ها متغیرند یا رخداد مورد نظر کم پیش می‌آید، چقدر قابل اتکا هستند.</p>
+      <div class="actions">
+        <a class="button button-primary" href={local('cv/academic.pdf')}>دانلود رزومه پژوهشی (انگلیسی)</a>
+        <a class="button button-secondary" href={profile.orcid}>پروفایل <bdi lang="en">ORCID</bdi></a>
+      </div>
+    </header>
+    <div class="research-grid">
+      <article class="panel"><h2>پیش‌بینی آلودگی هوای تهران</h2><p>موضوع پایان‌نامه ارشد من پیش‌بینی غلظت ذرات معلق <bdi lang="en">PM2.5</bdi> است. در این کار علاوه بر دقت پیش‌بینی، بررسی می‌کنم مدل چقدر درباره میزان عدم قطعیت پیش‌بینی‌هایش درست عمل می‌کند. دفاع هنوز انجام نشده است.</p></article>
+      <article class="panel"><h2>پیش‌بینی خطر عفونت بیمارستانی</h2><p>بررسی کردم که با اطلاعات روز اول پذیرش، چطور می‌شود بیماران پرخطر را برای بررسی اولویت‌بندی کرد؛ به‌ویژه وقتی تعداد هشدارهایی که تیم می‌تواند بررسی کند محدود است.</p><a class="text-link" href={links.hai}>کد تحلیل در گیت‌هاب</a></article>
+    </div>
+    <section class="subsection" id="publications">
+      <h2>مقاله‌های منتخب</h2>
+      <ul class="paper-list">
+        {papers.map((paper, i) => <li>
+          <h3>{titles[i]}</h3>
+          <p><bdi lang="en">{paper.venue} · {paper.year}</bdi></p>
+          <a class="text-link" href={'https://doi.org/' + paper.doi} aria-label={'مشاهده مقاله: ' + titles[i]}>مشاهده مقاله</a>
+        </li>)}
+      </ul>
+    </section>
+  </div>
+</PersianLayout>
