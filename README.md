@@ -1,133 +1,27 @@
-# سایت رزومه - مهدی نوایی
+# Mahdi Navaei's portfolio
 
-یک سایت رزومه مدرن، واکنش‌گرا و حرفه‌ای برای نمایش تجربیات، مهارت‌ها و پروژه‌های من به عنوان Senior AI/ML Engineer.
+A static Astro site for engineering case studies, research, writing, and CVs. The site source is in `src/`. The portrait and downloadable PDFs are in `public/`.
 
-## ✨ ویژگی‌ها
+## Run locally
 
-- 🎨 طراحی مدرن و زیبا با رنگ‌بندی حرفه‌ای
-- 📱 کاملاً واکنش‌گرا (Responsive) برای تمام دستگاه‌ها
-- ⚡ عملکرد سریع و بهینه
-- 🌐 پشتیبانی کامل از زبان فارسی (RTL)
-- 🎯 ناوبری آسان با منوی ثابت
-- 🎭 انیمیشن‌های نرم و جذاب
-- 🔗 لینک‌های مستقیم به GitHub، LinkedIn و Kaggle
-
-## 🚀 راه‌اندازی
-
-### روش ۱: استفاده مستقیم
-
-1. تمام فایل‌ها را در یک پوشه قرار دهید
-2. فایل `index.html` را در مرورگر باز کنید
-
-### روش ۲: استفاده با GitHub Pages
-
-1. پروژه را در GitHub آپلود کنید
-2. به Settings > Pages بروید
-3. Source را روی `main` و `/root` تنظیم کنید
-4. سایت شما در آدرس `https://username.github.io/repository-name` در دسترس خواهد بود
-
-### روش ۳: استفاده با یک سرور محلی
+Requires Node.js 24 and npm.
 
 ```bash
-# با Python
-python -m http.server 8000
-
-# با Node.js (http-server)
-npx http-server
-
-# با PHP
-php -S localhost:8000
+npm ci
+npm run dev
+npm run build
 ```
 
-سپس به آدرس `http://localhost:8000` بروید.
+Update pages under `src/pages/` and shared profile links and publications in `src/site.ts`. After reviewing the CVs, replace the corresponding PDFs in `public/cv/` to update the downloads.
 
-## 📁 ساختار پروژه
+## GitHub Pages
 
-```
-resume-site/
-│
-├── index.html          # فایل HTML اصلی
-├── styles.css          # استایل‌های CSS
-├── script.js           # اسکریپت‌های JavaScript
-├── README.md           # فایل راهنما
-└── Resume(Mahdi_Navaei).Ul.pdf  # رزومه PDF
+The deploy workflow builds and publishes `dist/` on updates to `main`. In repository settings, use **GitHub Actions** as the Pages source. The workflow reads the current origin and base path from Pages, so the build supports both the default project URL and a connected custom domain.
+
+To check the default project URL build locally, use:
+
+```bash
+PORTFOLIO_SITE_URL=https://mahdinavaei.github.io PORTFOLIO_BASE_PATH=/resume-site npm run build
 ```
 
-## 🎨 سفارشی‌سازی
-
-### تغییر رنگ‌ها
-
-در فایل `styles.css`، متغیرهای CSS را در بخش `:root` تغییر دهید:
-
-```css
-:root {
-    --primary-color: #2563eb;      /* رنگ اصلی */
-    --secondary-color: #7c3aed;    /* رنگ ثانویه */
-    --text-color: #1f2937;         /* رنگ متن */
-    /* ... */
-}
-```
-
-### افزودن تصویر پروفایل
-
-در بخش Hero، تصویر placeholder را با تصویر خود جایگزین کنید:
-
-```html
-<div class="hero-image">
-    <img src="path/to/your/image.jpg" alt="مهدی نوایی" class="profile-image">
-</div>
-```
-
-و در CSS:
-
-```css
-.profile-image {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 5px solid rgba(255, 255, 255, 0.3);
-}
-```
-
-### افزودن بخش جدید
-
-1. یک بخش جدید در `index.html` اضافه کنید
-2. استایل‌های مربوطه را در `styles.css` اضافه کنید
-3. لینک منوی ناوبری را به بخش جدید اضافه کنید
-
-## 📱 سازگاری مرورگرها
-
-- ✅ Chrome (آخرین نسخه)
-- ✅ Firefox (آخرین نسخه)
-- ✅ Safari (آخرین نسخه)
-- ✅ Edge (آخرین نسخه)
-- ✅ Opera (آخرین نسخه)
-
-## 🛠️ تکنولوژی‌های استفاده شده
-
-- **HTML5**: ساختار معنایی
-- **CSS3**: استایل‌دهی مدرن با Flexbox و Grid
-- **JavaScript (Vanilla)**: تعاملات و انیمیشن‌ها
-- **Font Awesome**: آیکون‌ها
-- **Google Fonts (Vazirmatn)**: فونت فارسی
-
-## 📝 مجوز
-
-این پروژه برای استفاده شخصی و نمایش رزومه ساخته شده است. می‌توانید از آن به عنوان الگو برای سایت رزومه خود استفاده کنید.
-
-## 📧 تماس
-
-- **ایمیل**: mahdinavaei1367@gmail.com
-- **LinkedIn**: [linkedin.com/in/mahdinavaei](https://linkedin.com/in/mahdinavaei)
-- **GitHub**: [github.com/MahdiNavaei](https://github.com/MahdiNavaei)
-- **Kaggle**: [kaggle.com/mahdinavaei](https://kaggle.com/mahdinavaei)
-
-## 🙏 تشکر
-
-از شما برای بازدید از سایت رزومه من متشکرم!
-
----
-
-ساخته شده با ❤️ توسط مهدی نوایی
-
+Set the verified custom domain in **Settings → Pages**, configure its DNS records, and rebuild after Pages reports the new origin. Enable **Enforce HTTPS** when available.

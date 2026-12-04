@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { local } from '../../site';
+---
+<SiteLayout title="Writing" active="Writing" description="Technical notes by Mahdi Navaei on evaluating and operating machine learning systems.">
+  <div class="shell page-frame">
+    <PageIntro label="Writing" title="Technical notes" description="Practical notes on measuring and interpreting the behavior of ML systems." />
+    <a class="note-row" href={local('writing/rare-event-evaluation/')}>
+      <div><h3>What a good model looks like when only 1.4% of cases are positive</h3><p>Average precision, a fixed review budget, and the limits of a strong AUROC.</p></div>
+      <span class="text-link">Read note</span>
+    </a>
+  </div>
+</SiteLayout>

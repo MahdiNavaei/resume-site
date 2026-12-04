@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { local, papers, profile, titleThesis } from '../../site';
+---
+<SiteLayout title="Research" active="Research" description="Research on evaluation under uncertainty and class imbalance, with published work in healthcare and an MSc thesis on PM2.5 forecasting in Tehran.">
+  <div class="shell page-frame">
+    <PageIntro label="Research" title="Evaluating models under uncertainty" description="I study how predictive models behave when positive cases are rare, the data changes over time, or errors have different costs.">
+      <div class="actions">
+        <a class="button button-primary" href={local('cv/academic.pdf')} download="Mahdi-Navaei-Academic-CV.pdf">Academic CV (PDF)</a>
+        <a class="button button-secondary" href={profile.orcid}>ORCID profile</a>
+      </div>
+    </PageIntro>
+    <div class="research-grid">
+      <article class="panel">
+        <p class="eyebrow">MSc thesis · Defense pending</p>
+        <h2>PM2.5 forecasting in Tehran</h2>
+        <p>{titleThesis}.</p>
+        <a class="text-link" href={local('research/pm25-forecasting/')}>Read thesis overview</a>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">Research project · Code available</p>
+        <h2>First-day hospital-acquired infection risk</h2>
+        <p>Risk prediction from admission and first-day EHR data, with attention to class imbalance, calibration, and the cost of alerts.</p>
+        <a class="text-link" href={local('research/hospital-acquired-infection/')}>Read project overview</a>
+      </article>
+    </div>
+    <section class="subsection" id="publications" aria-labelledby="publication-title">
+      <h2 id="publication-title">Selected publications</h2>
+      <ul class="paper-list">
+        {papers.map((paper) => (
+          <li>
+            <p class="card-meta">{paper.venue} · {paper.year}</p>
+            <h3>{paper.title}</h3>
+            <p>{paper.authors}</p>
+            {paper.note && <p>{paper.note}</p>}
+            <a class="text-link" href={'https://doi.org/' + paper.doi} aria-label={'Read ' + paper.title + ' via DOI'}>Read paper</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

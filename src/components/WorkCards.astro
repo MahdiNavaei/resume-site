@@ -1,0 +1,40 @@
+---
+import { local } from '../site';
+---
+<div class="work-grid">
+  <article class="work-card">
+    <a class="work-hit" href={local('work/llm-gateway/')}>
+      <div class="work-art gateway-art" aria-hidden="true">
+        <div class="diagram">
+          <span class="diagram-source">APP REQUEST</span>
+          <span class="diagram-wire"></span>
+          <span class="diagram-core"><span>LLM GATEWAY</span><small>Routing · policy · usage</small></span>
+          <span class="diagram-wire"></span>
+          <span class="diagram-model">MODEL ROUTE</span>
+        </div>
+      </div>
+      <div class="card-copy">
+        <div class="card-meta">LLM infrastructure</div>
+        <h3>Enterprise LLM Gateway</h3>
+        <p>One place to make model routing, access policy, and usage visible across teams.</p>
+        <span class="text-link">Read case study</span>
+      </div>
+    </a>
+  </article>
+  <article class="work-card">
+    <a class="work-hit" href={local('work/hybrid-recommender/')}>
+      <div class="work-art recommender-art" aria-hidden="true">
+        <div class="match-art">
+          <span>Collaborative signals</span><span class="match-join">+</span><span>Product metadata</span>
+          <strong>Hybrid ranking</strong>
+        </div>
+      </div>
+      <div class="card-copy">
+        <div class="card-meta">Recommender systems</div>
+        <h3>Hybrid Retail Recommender</h3>
+        <p>Collaborative filtering and product metadata, tested against an offline baseline.</p>
+        <span class="text-link">Read case study</span>
+      </div>
+    </a>
+  </article>
+</div>

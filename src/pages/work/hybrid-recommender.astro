@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { links, local } from '../../site';
+---
+<SiteLayout title="Hybrid Retail Recommender" active="Work" description="An open-source recommender with collaborative and content-based signals and an offline ranking evaluation.">
+  <article class="shell page-frame article">
+    <PageIntro label="Open-source case study" title="Hybrid Retail Recommender" description="Combining collaborative behavior and item features to rank products from sparse retail interactions.">
+      <div class="actions"><a class="button button-primary" href={links.recommender}>View code on GitHub</a></div>
+    </PageIntro>
+    <div class="article-body">
+      <h2>Approach</h2>
+      <p>The recommender combines collaborative filtering with item metadata and uses a popularity fallback. The repository includes an offline evaluation and serves the model through a FastAPI application.</p>
+      <h2>Offline evaluation</h2>
+      <p>On the sample reported in the repository, the hybrid model ranked more of the held-out items in its top ten recommendations than the baseline and the collaborative-only model.</p>
+      <table class="metric-table">
+        <caption>Repository sample results for 38,178 users at K = 10</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Precision@10</th><th scope="col">Recall@10</th><th scope="col">NDCG@10</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Baseline</th><td>0.0007</td><td>0.0032</td><td>0.0019</td></tr>
+          <tr><th scope="row">Collaborative</th><td>0.0012</td><td>0.0063</td><td>0.0042</td></tr>
+          <tr><th scope="row">Hybrid</th><td>0.0017</td><td>0.0088</td><td>0.0071</td></tr>
+        </tbody>
+      </table>
+      <h2>What I would test next</h2>
+      <p>The absolute scores are small, and the evaluation is offline. An online experiment could test whether the same ranking changes improve discovery. I'd also break performance down by user-history length to see whether the content features help where collaborative signals are scarce.</p>
+      <p class="article-end"><a class="text-link" href={local('work/')}>All selected work</a></p>
+    </div>
+  </article>
+</SiteLayout>
