@@ -2,6 +2,7 @@
 import '@fontsource-variable/vazirmatn';
 import '../styles/site.css';
 import '../styles/persian.css';
+import ProfileMetadata from '../components/ProfileMetadata.astro';
 import { local, profile } from '../site';
 
 interface Props {
@@ -35,6 +36,7 @@ const pages = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(local('portrait.jpg'), Astro.site)} />
+    {page === 'home' && <ProfileMetadata canonical={canonical} language="fa" />}
   </head>
   <body class="fa-site">
     <a class="skip" href="#main-content">رفتن به محتوای اصلی</a>

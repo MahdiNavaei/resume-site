@@ -1,0 +1,36 @@
+---
+import { local, profile } from '../site';
+
+interface Props {
+  canonical: URL;
+  language: 'en' | 'fa';
+}
+const { canonical, language } = Astro.props;
+const homepage = new URL(local(), canonical.origin);
+const isPersian = language === 'fa';
+const persianName = 'مهدی نوایی';
+const person = {
+  '@type': 'Person',
+  '@id': new URL('#mahdi-navaei', homepage).href,
+  name: isPersian ? persianName : profile.name,
+  alternateName: isPersian ? profile.name : persianName,
+  url: homepage.href,
+  jobTitle: isPersian ? 'مهندس ارشد هوش مصنوعی و یادگیری ماشین' : profile.role,
+  image: new URL(local('portrait.jpg'), homepage).href,
+  sameAs: [profile.github, profile.linkedin, profile.orcid],
+};
+const graph: object[] = [{
+  '@type': 'ProfilePage',
+  '@id': new URL('#profile', canonical).href,
+  url: canonical.href,
+  inLanguage: language,
+  mainEntity: person,
+}];
+
+if (!isPersian && homepage.pathname === '/') {
+  graph.push({ '@type': 'WebSite', name: profile.name, alternateName: persianName, url: homepage.href });
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />
