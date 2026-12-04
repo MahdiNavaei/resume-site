@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { local } from '../site';
+---
+<SiteLayout notFound title="Page unavailable" description="This page could not be found.">
+  <div class="shell page-frame">
+    <PageIntro label="404" title="Page unavailable" description="Check the address or continue from the homepage.">
+      <div class="actions"><a class="button button-primary" href={local()}>Homepage</a></div>
+    </PageIntro>
+  </div>
+</SiteLayout>

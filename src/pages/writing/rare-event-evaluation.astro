@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { links, local } from '../../site';
+---
+<SiteLayout title="Evaluating a rare-event model" active="Writing" description="What average precision and a fixed alert budget reveal when the observed positive rate is 1.43%.">
+  <article class="shell page-frame article">
+    <PageIntro label="Technical note" title="What a good model looks like when only 1.4% of cases are positive" description="A fixed alert budget changes which questions a model evaluation needs to answer." />
+    <div class="article-body">
+      <p>In a held-out hospital-acquired infection analysis, only 1.43% of encounters were positive. The model achieved an AUROC of 0.7895. That score describes ranking across operating points. A team with a limited number of cases it can review needs to know where it would operate on that ranking.</p>
+      <h2>Start with the prevalence</h2>
+      <p>Average precision was 0.0525, about 3.7 times the observed prevalence. Put both numbers next to each other. The relative lift tells you whether the ranking has signal, while the absolute value keeps the scale of that signal visible.</p>
+      <h2>Put the budget into the evaluation</h2>
+      <p>At a top-5% alert budget, the held-out ranking flagged 1,188 encounters and captured 72 of 339 positives. Precision was 6.06%. Reporting both counts shows the workload and the share of events covered by that operating point.</p>
+      <h2>Report the intended use and evidence together</h2>
+      <p>Use a budget or threshold tied to a specific decision, report the alert count and the events captured, and document the population used to calculate them. I would then ask whether the same trade-off holds on later or independent data before drawing conclusions about prospective utility.</p>
+      <p class="article-end">Sources: <a href={local('research/hospital-acquired-infection/')}>research project overview</a> and <a href={links.hai}>public code and aggregate reference results</a>.</p>
+    </div>
+  </article>
+</SiteLayout>

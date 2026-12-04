@@ -31,3 +31,8 @@ node_modules/
 .cache/
 *.cache
 
+
+# Astro build output
+node_modules/
+dist/
+.astro/

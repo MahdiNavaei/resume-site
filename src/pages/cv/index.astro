@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { local } from '../../site';
+---
+<SiteLayout title="CV" active="CV" description="Download Mahdi Navaei's engineering résumé or academic CV.">
+  <div class="shell page-frame">
+    <PageIntro label="Curriculum vitae" title="CV and résumé" description="Two documents for engineering roles and research opportunities." />
+    <div class="research-grid">
+      <article class="panel">
+        <h2>Engineering résumé</h2>
+        <p>Selected experience in applied ML, recommendation systems, LLM infrastructure, and evaluation.</p>
+        <a class="text-link" href={local('cv/engineering.pdf')} download="Mahdi-Navaei-Engineering-Resume.pdf">Download engineering résumé (PDF)</a>
+      </article>
+      <article class="panel">
+        <h2>Academic CV</h2>
+        <p>Education, research projects, publications, and academic experience.</p>
+        <a class="text-link" href={local('cv/academic.pdf')} download="Mahdi-Navaei-Academic-CV.pdf">Download academic CV (PDF)</a>
+      </article>
+    </div>
+  </div>
+</SiteLayout>

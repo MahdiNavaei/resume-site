@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import WorkCards from '../../components/WorkCards.astro';
+---
+<SiteLayout title="Selected work" active="Work" description="Engineering case studies on an enterprise LLM gateway and an open-source hybrid recommender.">
+  <div class="shell page-frame">
+    <PageIntro label="Engineering portfolio" title="Selected work" description="Two projects that show how I make design decisions, evaluate trade-offs, and build systems people can use." />
+    <WorkCards />
+  </div>
+</SiteLayout>

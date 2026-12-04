@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { profile } from '../../site';
+---
+<SiteLayout title="Contact" active="Contact" description="Contact Mahdi Navaei about AI/ML engineering roles and research collaboration.">
+  <div class="shell page-frame">
+    <PageIntro label="Contact" title="Get in touch" description="For engineering roles, PhD opportunities, or a conversation about applied ML and evaluation." />
+    <ul class="contact-links">
+      <li><a href={'mailto:' + profile.email}><strong>Email</strong><span>{profile.email}</span></a></li>
+      <li><a href={profile.linkedin}><strong>LinkedIn</strong><span>/in/mahdinavaei</span></a></li>
+      <li><a href={profile.github}><strong>GitHub</strong><span>@MahdiNavaei</span></a></li>
+      <li><a href={profile.orcid}><strong>ORCID</strong><span>0009-0004-1087-0234</span></a></li>
+    </ul>
+  </div>
+</SiteLayout>
