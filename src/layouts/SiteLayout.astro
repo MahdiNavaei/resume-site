@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/site.css';
+import ProfileMetadata from '../components/ProfileMetadata.astro';
 import { local, profile } from '../site';
 
 interface Props {
@@ -46,6 +47,7 @@ const persian = local(faPair ? 'fa/' + pagePath : 'fa/');
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={portrait} />
     <meta name="twitter:card" content="summary" />
+    {!notFound && pagePath === '' && <ProfileMetadata canonical={canonical} language="en" />}
   </head>
   <body>
     <a class="skip" href="#main-content">Skip to content</a>
