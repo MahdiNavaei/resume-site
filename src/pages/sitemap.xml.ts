@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { local } from '../site';
 
 const pages = [
-  '', 'work/', 'work/llm-gateway/', 'work/hybrid-recommender/',
+  '', 'fa/', 'fa/work/', 'fa/research/', 'work/', 'work/llm-gateway/', 'work/hybrid-recommender/',
   'research/', 'research/hospital-acquired-infection/', 'research/pm25-forecasting/',
   'writing/', 'writing/rare-event-evaluation/', 'cv/', 'contact/',
 ];
