@@ -2,16 +2,18 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WorkCards from '../components/WorkCards.astro';
 import { local, papers, profile } from '../site';
+
+const paper = papers[0];
 ---
-<SiteLayout description="Mahdi Navaei is a senior AI/ML engineer working on reliable ML and LLM systems. Explore selected engineering work, research, and publications.">
+<SiteLayout description="Mahdi Navaei is a senior AI/ML engineer working on production LLM systems, recommendation, and evaluation under uncertainty. Explore engineering case studies, research, and publications.">
   <section class="hero shell" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow">{profile.role}</p>
-      <h1 id="home-title">Building AI you<br class="hero-break" /> can <em>rely on.</em></h1>
-      <p>I’m Mahdi Navaei. I build and evaluate ML and LLM systems, with a focus on reliability in production. My research looks at how predictive models behave under uncertainty and class imbalance.</p>
+      <h1 id="home-title">{profile.name}<span>Production ML &amp; LLM systems</span></h1>
+      <p>I build LLM infrastructure and recommendation systems. My research focuses on evaluating predictive models when outcomes are rare, uncertain, or costly to get wrong.</p>
       <div class="actions">
-        <a class="button button-primary" href={local('work/')}>Selected work</a>
-        <a class="button button-secondary" href={local('research/')}>Explore research</a>
+        <a class="button button-primary" href={local('work/')}>Engineering work <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href={local('research/')}>Research &amp; publications <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="portrait-panel">
@@ -22,9 +24,17 @@ import { local, papers, profile } from '../site';
     </div>
   </section>
 
-  <section class="shell section" aria-labelledby="work-title">
+  <div class="shell document-bar">
+    <p>CV &amp; résumé</p>
+    <div class="document-links">
+      <a href={local('cv/engineering.pdf')}>Engineering résumé <span>(PDF)</span></a>
+      <a href={local('cv/academic.pdf')}>Academic CV <span>(PDF)</span></a>
+    </div>
+  </div>
+
+  <section class="shell section home-work" aria-labelledby="work-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Portfolio</p><h2 id="work-title">Selected work</h2></div>
+      <h2 id="work-title">Selected engineering work</h2>
       <a class="text-link" href={local('work/')}>All work</a>
     </div>
     <WorkCards />
@@ -33,21 +43,22 @@ import { local, papers, profile } from '../site';
   <div class="research-band">
     <section class="shell research-home" aria-labelledby="research-title">
       <div class="research-home-lead">
-        <p class="eyebrow">Research</p>
-        <h2 id="research-title">How well do models guide decisions?</h2>
-        <p>My work spans rare-event prediction, forecasting, and the evaluation of predictive models when errors carry different costs.</p>
-        <a class="button button-secondary" href={local('research/')}>Research and publications</a>
+        <h2 id="research-title">Research &amp; publications</h2>
+        <p>My current work spans forecasting with uncertainty estimates and risk prediction under a fixed alert budget.</p>
+        <a class="button button-secondary" href={local('research/')}>Explore research <span aria-hidden="true">↗</span></a>
       </div>
       <div class="research-home-items">
+        <a class="research-home-item" href={local('research/pm25-forecasting/')}>
+          <span class="card-meta">MSc thesis · Defense pending</span>
+          <h3>PM2.5 forecasting in Tehran</h3>
+        </a>
         <a class="research-home-item" href={local('research/hospital-acquired-infection/')}>
           <span class="card-meta">Research project · Code available</span>
           <h3>First-day hospital-acquired infection risk</h3>
-          <p>Rare-event evaluation under a fixed alert budget.</p>
         </a>
-        <a class="research-home-item" href={local('research/#publications')}>
-          <span class="card-meta">{papers[0].venue} · {papers[0].year}</span>
-          <h3>{papers[0].title}</h3>
-          <p>A retrospective study using clinical, laboratory, and imaging data.</p>
+        <a class="research-home-item" href={'https://doi.org/' + paper.doi}>
+          <span class="card-meta">{paper.venue} · {paper.year} · DOI</span>
+          <h3>{paper.title}</h3>
         </a>
       </div>
     </section>
@@ -55,7 +66,7 @@ import { local, papers, profile } from '../site';
 
   <section class="shell section latest-note" aria-labelledby="writing-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Writing</p><h2 id="writing-title">Technical notes</h2></div>
+      <h2 id="writing-title">Technical writing</h2>
       <a class="text-link" href={local('writing/')}>All writing</a>
     </div>
     <a class="note-row" href={local('writing/rare-event-evaluation/')}>
