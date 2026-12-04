@@ -15,22 +15,14 @@ const paper = papers[0];
         <a class="button button-primary" href={local('work/')}>Engineering work <span aria-hidden="true">↗</span></a>
         <a class="button button-secondary" href={local('research/')}>Research &amp; publications <span aria-hidden="true">↗</span></a>
       </div>
+      <nav class="document-links" aria-label="Résumé and publication shortcuts">
+        <a href={local('cv/engineering.pdf')}>Engineering résumé <span>(PDF)</span></a>
+        <a href={local('cv/academic.pdf')}>Academic CV <span>(PDF)</span></a>
+        <a href={'https://doi.org/' + paper.doi} aria-label={'Read ' + paper.title + ' via DOI'}>Featured paper <span>(DOI)</span></a>
+      </nav>
     </div>
-    <div class="portrait-panel">
-      <div class="portrait-grid" aria-hidden="true"></div>
-      <div class="portrait-frame">
-        <img src={local('portrait.jpg')} alt="Portrait of Mahdi Navaei" width="800" height="800" fetchpriority="high" />
-      </div>
-    </div>
+    <img class="hero-portrait" src={local('portrait.jpg')} alt="Portrait of Mahdi Navaei" width="800" height="800" />
   </section>
-
-  <div class="shell document-bar">
-    <p>CV &amp; résumé</p>
-    <div class="document-links">
-      <a href={local('cv/engineering.pdf')}>Engineering résumé <span>(PDF)</span></a>
-      <a href={local('cv/academic.pdf')}>Academic CV <span>(PDF)</span></a>
-    </div>
-  </div>
 
   <section class="shell section home-work" aria-labelledby="work-title">
     <div class="section-heading">
